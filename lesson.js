@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════
    반도체설비보전기능사 실기 전자칠판 수업자료 — 슬라이드 원고
-   board.html 에서 window.LESSON / window.UNITS 로 읽는다.
+   index.html 의 수업 슬라이드 화면에서 board.js 가 window.LESSON / window.UNITS 로 읽는다.
 
    Q-Net 공개문제(조립작업 도면 12종 · 제어작업 12세트)를 그대로 기준으로 삼았다.
    숫자(0.5 MPa · 0.4 MPa · 10 mm · 20° …)는 공개문제에 적힌 값이다.
@@ -28,6 +28,12 @@ function box(x, y, w, h, fill, stroke){
        + (fill || '#f3f4f6') + '" stroke="' + (stroke || C.dim) + '" stroke-width="1.6"/>';
 }
 
+/* ⚠ 이 파일 전체를 함수 안에 넣어 둔 이유
+   index.html 의 '배우기' 가 이미 전역에 `const LESSON` 을 쓰고 있다.
+   여기서 다시 `var LESSON` 을 선언하면
+   "Identifier 'LESSON' has already been declared" 로 페이지 전체가 죽는다.
+   그래서 안쪽에 가둬 두고 window.LESSON / window.UNITS 로만 내보낸다. */
+(function(){
 var LESSON = [
 {
   u:'① 조립작업', t:'실기는 두 과제 — 하나라도 0점이면 끝이다',
@@ -667,3 +673,5 @@ var UNITS = (function(){
 
 window.LESSON = LESSON;
 window.UNITS  = UNITS;
+
+})();
