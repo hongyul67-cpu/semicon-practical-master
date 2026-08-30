@@ -29,6 +29,15 @@ body{font-family:"Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-se
   background:radial-gradient(1200px 700px at 50% -180px,#16202f 0%,var(--bg) 62%);
   color:var(--ink);min-height:100vh;font-size:15px;line-height:1.65}
 .wrap{max-width:760px;margin:0 auto;padding:0 13px 120px}
+
+/* 전자칠판(bd-open)은 공용 떠있는 단추보다 z-index 가 낮아 슬라이드 위에 단추가 떴다.
+   「🎓 수업모드」가 「발문 열기 ▶」 오른쪽 110px 를 덮어 엉뚱한 것이 눌렸다 — 수업 중에는 숨긴다. */
+body.bd-open .tr-btn,
+body.bd-open #rb-btn,
+body.bd-open .cm-launch,
+body.bd-open #bb-btn,
+body.bd-open #fxSnd,
+body.bd-open #rk-badge{display:none !important}
 .topbar{position:sticky;top:0;z-index:40;background:rgba(12,16,23,.93);
   backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topin{max-width:760px;margin:0 auto;padding:9px 13px;display:flex;align-items:center;gap:9px}
@@ -290,7 +299,7 @@ function goHome(){
   const done=Object.keys(learned).length, tot=LESSON.reduce((a,c)=>a+c.cards.length,0);
   $('sc').innerHTML=`
   <h1>반도체설비보전 <span>실기</span> 준비</h1>
-  <div class="sub">작업형 3시간 30분 — 조립작업 1시간 + 제어작업 2시간. 두 과제 중 하나라도 0점이면 실격입니다.</div>
+  <div class="sub">작업형 — 조립작업 1시간 + 제어작업 2시간 (대기·준비를 포함한 전체는 3시간 30분 정도). 두 과제 중 하나라도 0점이면 실격입니다.</div>
 
   <div class="card" style="padding:13px">
     ${window.Rank?Rank.card():''}
