@@ -6,14 +6,13 @@
 <!-- 결과 제출 위젯: ?rc=<교사 Apps Script exec> 링크로 열 때만 제출 버튼이 나타납니다 -->
 <script src="https://hongyul67-cpu.github.io/links/collector.js" data-tool="반도체설비보전 실기 마스터"></script>
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
-<script src="https://hongyul67-cpu.github.io/links/class-mode.js"></script>
 <!-- 계급(아이언~마스터) · 랭크 포인트 -->
 <script src="https://hongyul67-cpu.github.io/links/rank.js" data-tool="반도체설비보전 실기" data-pace="self"></script>
 <script src="silgi.js"></script>
-<!-- 수업 슬라이드(전자칠판) — 예전 board.html 이 index 안으로 들어왔습니다.
-     원고는 lesson.js, 화면은 board.js(모든 도구 공용) 가 담당합니다. -->
+<!-- 수업 슬라이드 — 원고(lesson.js)는 이 저장소 것, 화면(board-pro.js)은 links 의 공용 파일이다.
+     저장소에 사본을 두지 않는다. 화면을 고쳐야 하면 links 저장소에서 고친다. -->
 <script src="lesson.js"></script>
-<script src="board.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <style>
 :root{
   --bg:#0c1017; --panel:#161c27; --panel2:#1e2634; --line:#2c3648;
@@ -30,14 +29,12 @@ body{font-family:"Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-se
   color:var(--ink);min-height:100vh;font-size:15px;line-height:1.65}
 .wrap{max-width:760px;margin:0 auto;padding:0 13px 120px}
 
-/* 전자칠판(bd-open)은 공용 떠있는 단추보다 z-index 가 낮아 슬라이드 위에 단추가 떴다.
-   「🎓 수업모드」가 「발문 열기 ▶」 오른쪽 110px 를 덮어 엉뚱한 것이 눌렸다 — 수업 중에는 숨긴다. */
-body.bd-open .tr-btn,
-body.bd-open #rb-btn,
-body.bd-open .cm-launch,
-body.bd-open #bb-btn,
-body.bd-open #fxSnd,
-body.bd-open #rk-badge{display:none !important}
+/* 떠 있는 단추를 가리는 일은 공용 board-pro.js 가 한다(뒤로·평가 기준·계급 배지).
+   「🔇 소리」(#fxSnd)만 공용이 일부러 남겨 둔다 — 수업 중에 소리를 끌 일이 있어서다.
+   그런데 기본 자리(bottom:12px)면 화면 아래 도구바 밑에 깔려 눌리지 않는다.
+   도구바 높이는 화면 폭에 따라 71~100px 로 달라지므로 넉넉히 110px 로 올린다.
+   슬라이드를 열었을 때만 올린다 — 평소에는 원래 자리에 있어야 다른 단추와 안 겹친다. */
+body.bp-open #fxSnd{bottom:110px !important}
 .topbar{position:sticky;top:0;z-index:40;background:rgba(12,16,23,.93);
   backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topin{max-width:760px;margin:0 auto;padding:9px 13px;display:flex;align-items:center;gap:9px}
@@ -68,10 +65,10 @@ h1 span{color:var(--si)}
   backdrop-filter:blur(8px);border-top:1px solid var(--line)}
 .footin{max-width:760px;margin:0 auto;padding:10px 13px;display:flex;gap:9px}
 .footin .btn{flex:1}
-/* 화면이 좁으면 이 고정 바가 class-mode.js 의 「🎓 수업모드」 단추(오른쪽 아래 고정) 밑으로
-   파고들어 두 버튼이 겹친다. 그 단추 자리(폭 110px + 여백)만큼 오른쪽을 비워 둔다.
+/* 화면이 좁으면 이 고정 바가 오른쪽 아래 떠 있는 「🔇 소리」 단추 밑으로 파고든다.
+   그 단추 자리(폭 104px + 여백)만큼 오른쪽을 비워 둔다.
    넓은 화면에서는 바가 가운데 760px 로 좁아져 애초에 닿지 않으므로 그대로 둔다. */
-@media (max-width:900px){ .footin{padding-right:136px} }
+@media (max-width:900px){ .footin{padding-right:130px} }
 .hi{color:var(--si)}
 ul{margin:8px 0;padding-left:19px}li{margin:5px 0}
 .tipbox{margin-top:11px;background:#101a26;border:1px solid var(--line);border-left:3px solid var(--gold);
@@ -333,7 +330,7 @@ function goHome(){
     ${best.cbt?`<i style="color:var(--gold)">최고 ${best.cbt}점</i>`:''}</button>
 
   <button class="big" onclick="openBoardHome()" style="border-color:var(--si)">
-    <b>🖥️ 수업 슬라이드 (전자칠판)</b><i>선생님용 — 요점 → 발문 → 퀴즈 → 정답을 하나씩 열며 앞에서 끌고 가는 화면</i></button>
+    <b>📽️ 수업 슬라이드 열기</b><i>선생님용 — 요점 → 발문 → 퀴즈 → 정답을 하나씩 열며 교실 앞에서 끌고 가는 화면</i></button>
 
   <div class="card" style="font-size:12.5px;color:var(--dim)">
     <b class="hi">자료 출처</b> — 한국산업인력공단 Q-Net 「반도체설비보전기능사 공개문제」(2023-12-15 등록)
@@ -804,21 +801,32 @@ function gameResult(title, ok, tot, wrong, retry, score){
 }
 
 /* ═══════ 계급표 · 기록 ═══════ */
-/* ═══════ 수업 슬라이드 (전자칠판) ═══════
-   예전에는 board.html 이 따로 있었다. 입구를 하나로 모으려고 이 안으로 들여왔다.
-   원고는 lesson.js, 화면은 board.js(모든 도구가 같은 파일)가 담당한다. */
+/* ═══════ 수업 슬라이드 ═══════
+   원고는 lesson.js, 화면은 links 의 공용 board-pro.js 다 — 저장소마다 사본을 두지 않는다.
+   배우기·게임(학생용)은 그대로 두고, 같은 내용을 교실 앞 화면용으로 한 벌 더 연다. */
 function openBoardHome(){
-  foot(`<button class="btn" onclick="goHome()">🏠 홈으로</button>`);
-  $('sc').innerHTML=`
-  <h1 style="font-size:20px">🖥️ 수업 슬라이드</h1>
-  <div class="sub">전자칠판·프로젝터로 앞에서 끌고 가는 화면입니다.
-    넘기기는 아래 <b>이전·다음</b> 단추와 ← → 키만 듣습니다.</div>
-  <div class="card"><div id="boardHome"></div></div>`;
-  const el=$('boardHome');
-  if(!window.Board||!(window.LESSON||[]).length){
-    el.innerHTML='<div class="muted">수업자료를 불러오지 못했습니다.</div>'; return;
+  if(!window.BoardPro || !(window.LESSON||[]).length){
+    alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
   }
-  Board.home(el,{hint:'Q-Net 공개문제(조립 도면 12종 · 제어 12세트)를 그대로 기준으로 삼았습니다. 요점 안의 <b>파란 빈칸</b>은 눌러야 답이 보여요 — 학생에게 먼저 맞혀 보게 하세요.'});
+  const ALL=window.LESSON, UN=window.UNITS||[];
+  const menu=UN.map(U=>({
+    icon:'🔧', title:U.name,
+    desc:'슬라이드 '+U.idx.length+'장 · '+ALL[U.idx[0]].t,
+    run:{ kind:'lesson', deck:U.idx.map(i=>ALL[i]) }
+  }));
+  menu.push({ icon:'📚', wide:true, title:'전체 이어서 ('+ALL.length+'장)',
+              desc:'조립작업 → 제어작업 → 실격 피하기 순서로 진행합니다.',
+              run:{ kind:'lesson', deck:ALL } });
+  menu.push({ icon:'⬜', wide:true, title:'빈 칠판',
+              desc:'슬라이드 없이 판서만. 배관 경로나 래더를 직접 그려 설명할 때.',
+              run:{ kind:'blank' } });
+
+  BoardPro.open({
+    title:'📽️ 반도체설비보전 실기 · 수업 슬라이드',
+    sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>'+
+        '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다. 숫자는 Q-Net 공개문제에 적힌 값 그대로입니다.',
+    menu: menu
+  });
 }
 
 function openRank(){
