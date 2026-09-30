@@ -18,7 +18,10 @@ function svg(w, h, body){
   return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-height:28vh" '
        + 'xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">'
        + '<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">'
-       + '<path d="M0,0 L8,3 L0,6 z" fill="' + C.ink + '"/></marker></defs>' + body + '</svg>';
+       + '<path d="M0,0 L8,3 L0,6 z" fill="' + C.ink + '"/></marker></defs>'
+       /* 흰 종이 바탕 — 공용 뷰어의 그림 칸이 어두워서 바탕이 없으면 검은 글자가 사라진다 (그림19) */
+       + '<rect x="1" y="1" width="' + (w - 2) + '" height="' + (h - 2) + '" rx="12" fill="#fff" stroke="#e5e7eb" stroke-width="2"/>'
+       + body + '</svg>';
 }
 function tx(x, y, s, o){
   o = o || {};
@@ -75,20 +78,7 @@ var RAW = [
 
 {
   u:'① 조립작업', t:'배관 도면 읽기 — 정면도와 측면도를 함께',
-  svg: svg(520, 250,
-    box(25, 28, 215, 132, '#f9fafb', C.blue) +
-    tx(132, 50, '정면도 (f)', {a:'middle', b:1, size:15, c:C.blue}) +
-    '<path d="M60,80 L60,120 L130,120 L130,90 L200,90" fill="none" stroke="' + C.ink + '" stroke-width="3"/>' +
-    tx(56, 138, '100', {size:12}) + tx(92, 138, '100', {size:12}) + tx(160, 108, '150', {size:12}) +
-    box(255, 28, 240, 132, '#f9fafb', C.green) +
-    tx(375, 50, '측면도 (s)', {a:'middle', b:1, size:15, c:C.green}) +
-    '<path d="M290,80 L290,118 L350,118 L350,86 L410,86 L410,120 L460,120" fill="none" stroke="' + C.ink + '" stroke-width="3"/>' +
-    tx(286, 138, '100', {size:12}) + tx(318, 138, '50', {size:12}) +
-    tx(374, 138, '100', {size:12}) + tx(430, 138, '150', {size:12}) +
-    box(25, 174, 470, 66, '#fff7ed', C.gold) +
-    tx(260, 198, '주서 — 지시 없는 라운드는 R15 · 벤딩 각도는 90°', {a:'middle', b:1, size:16, c:C.gold}) +
-    tx(260, 224, '(A) 지점은 90° ELBOW 로 연결한다 — 구부리는 게 아니다',
-       {a:'middle', size:14.5, b:1, c:C.red})),
+  svg:(window.FIG ? FIG.svgOf('views3') : ''),
   cap:'치수는 정면도·측면도에 나뉘어 있다 — 한쪽만 보면 반드시 틀린다',
   pts:[
     '치수는 <b>정면도와 측면도에 나뉘어</b> 있다. 한쪽만 보고 구부리면 길이가 안 맞는다.',
@@ -108,22 +98,7 @@ var RAW = [
 
 {
   u:'① 조립작업', t:'튜브 굽히기 — 반지름과 여유 길이',
-  svg: svg(520, 245,
-    '<path d="M70,180 L180,180 Q210,180 210,150 L210,70" fill="none" stroke="' + C.blue + '" stroke-width="8" stroke-linecap="round"/>' +
-    '<path d="M210,150 m-30,0 a30,30 0 0,1 30,-30" fill="none" stroke="' + C.red + '" stroke-width="2" stroke-dasharray="4 3"/>' +
-    tx(238, 158, 'R', {size:15, b:1, c:C.red}) +
-    '<line x1="210" y1="150" x2="180" y2="150" stroke="' + C.red + '" stroke-width="1.4"/>' +
-    tx(120, 202, '직선부', {a:'middle', size:12, c:C.dim}) +
-    tx(232, 96, '직선부', {size:12, c:C.dim}) +
-    box(290, 52, 200, 46, '#fee2e2', C.red) +
-    tx(390, 72, '굽힘 반지름이 작으면', {a:'middle', size:12.5, b:1, c:C.red}) +
-    tx(390, 90, '주름 · 찌그러짐 · 균열', {a:'middle', size:12, c:C.dim}) +
-    box(290, 106, 200, 46, '#dcfce7', C.green) +
-    tx(390, 126, '굽히면 바깥은 늘고', {a:'middle', size:12.5, b:1, c:C.green}) +
-    tx(390, 144, '안쪽은 줄어든다', {a:'middle', size:12, c:C.dim}) +
-    box(30, 196, 460, 44, '#eff6ff', C.blue) +
-    tx(260, 214, '전체 길이는 굽힘을 감안해 여유 있게 자른다', {a:'middle', size:13.5, b:1, c:C.blue}) +
-    tx(260, 232, '짧게 자르면 되돌릴 수 없다 — 길면 다시 자르면 된다', {a:'middle', size:12, c:C.dim})),
+  svg:(window.FIG ? FIG.svgOf('bend', { labels: false }) : ''),
   cap:'1/4인치 스테인리스 튜브를 도면대로 굽힌다',
   pts:[
     '공개문제 배관은 <b>1/4인치 스테인리스 튜브</b>를 도면대로 굽히고 잘라 연결하는 작업이다.',
@@ -177,24 +152,7 @@ var RAW = [
 
 {
   u:'① 조립작업', t:'페럴 체결과 기밀시험 — 새면 0점이다',
-  svg: svg(520, 255,
-    /* 튜브 + 페럴 단면 */
-    '<rect x="40" y="86" width="230" height="34" fill="#e5e7eb" stroke="' + C.ink + '" stroke-width="2"/>' +
-    '<rect x="180" y="78" width="34" height="50" fill="#dbeafe" stroke="' + C.blue + '" stroke-width="2"/>' +
-    '<rect x="214" y="74" width="30" height="58" fill="#bfdbfe" stroke="' + C.blue + '" stroke-width="2"/>' +
-    '<rect x="244" y="66" width="60" height="74" fill="#f3f4f6" stroke="' + C.ink + '" stroke-width="2"/>' +
-    tx(110, 108, '튜브', {a:'middle', size:14, b:1}) +
-    tx(197, 152, '뒤 페럴', {a:'middle', size:12, c:C.blue}) +
-    tx(229, 172, '앞 페럴', {a:'middle', size:12, c:C.blue}) +
-    tx(274, 108, '너트', {a:'middle', size:13, b:1}) +
-    tx(400, 84, '손으로 끝까지 조인 뒤', {size:14, b:1}) +
-    tx(400, 110, '스패너로 1 + 1/4 바퀴', {size:16, b:1, c:C.red}) +
-    tx(400, 134, '(1/4″ 튜브 기준)', {size:12, c:C.dim}) +
-    box(25, 178, 470, 66, '#f0fdf4', C.green) +
-    tx(260, 202, '기밀시험 — 질소 0.5 MPa 주입 → 게이지 확인 → 5분 뒤 재확인',
-       {a:'middle', b:1, size:16, c:C.green}) +
-    tx(260, 228, '초기값 · 5분 후 값 · 압력 단위 를 답안지에 반드시 적는다',
-       {a:'middle', size:14, b:1, c:C.red})),
+  svg:(window.FIG ? FIG.svgOf('ferrule') : ''),
   cap:'페럴은 튜브를 물어 잡는 부품이다 — 조임량이 곧 기밀이다',
   pts:[
     '<b>페럴</b>은 너트를 조일 때 튜브를 <b>물어 잡아 밀봉</b>하는 부품이다. <b>앞 페럴과 뒤 페럴의 방향</b>이 다르니 반드시 확인한다.',
@@ -214,22 +172,7 @@ var RAW = [
 
 {
   u:'① 조립작업', t:'기밀시험 — 압력이 떨어지면 끝이다',
-  svg: svg(520, 245,
-    '<circle cx="130" cy="106" r="52" fill="#fff" stroke="' + C.ink + '" stroke-width="3"/>' +
-    '<line x1="130" y1="106" x2="160" y2="72" stroke="' + C.red + '" stroke-width="3"/>' +
-    '<circle cx="130" cy="106" r="5" fill="' + C.ink + '"/>' +
-    tx(130, 174, '압력계', {a:'middle', size:12.5, b:1}) +
-    box(210, 48, 280, 46, '#fee2e2', C.red) +
-    tx(350, 68, '질소 0.5 MPa 로 가압', {a:'middle', size:14, b:1, c:C.red}) +
-    tx(350, 86, '초기 게이지 값을 기록한다', {a:'middle', size:12, c:C.dim}) +
-    box(210, 102, 280, 46, '#dcfce7', C.green) +
-    tx(350, 122, '정해진 시간 유지', {a:'middle', size:14, b:1, c:C.green}) +
-    tx(350, 140, '압력이 유지되면 합격', {a:'middle', size:12, c:C.dim}) +
-    box(210, 156, 280, 40, '#fef3c7', C.gold) +
-    tx(350, 174, '떨어지면 → 누설 지점 찾기', {a:'middle', size:13, b:1, c:C.gold}) +
-    tx(350, 190, '비눗물로 거품이 나는 곳', {a:'middle', size:11.5, c:C.dim}) +
-    box(30, 206, 460, 34, '#eff6ff', C.blue) +
-    tx(260, 227, '새면 배점을 통째로 잃는다 — 조립보다 실링이 중요하다', {a:'middle', size:13, b:1, c:C.blue})),
+  svg:(window.FIG ? FIG.svgOf('leaktest', { labels: false }) : ''),
   cap:'감독위원 앞에서 질소를 넣고 압력을 지켜본다',
   pts:[
     '조립이 끝나면 감독위원 앞에서 <b>{{질소}}가스</b>를 <b>{{0.5}} MPa</b>로 넣어 기밀시험을 한다.',
@@ -286,25 +229,7 @@ var RAW = [
 
 {
   u:'② 제어작업', t:'공압회로도 읽기 — 아래에서 위로',
-  svg: svg(520, 250,
-    '<rect x="170" y="40" width="180" height="40" fill="#fff" stroke="' + C.ink + '" stroke-width="2"/>' +
-    '<rect x="170" y="40" width="90" height="40" fill="#e0f2fe" stroke="' + C.ink + '" stroke-width="2"/>' +
-    tx(260, 30, '실린더', {a:'middle', size:12.5, b:1}) +
-    '<line x1="350" y1="60" x2="410" y2="60" stroke="' + C.ink + '" stroke-width="4"/>' +
-    '<rect x="180" y="112" width="70" height="46" fill="#fff" stroke="' + C.ink + '" stroke-width="2"/>' +
-    '<rect x="250" y="112" width="70" height="46" fill="#fff" stroke="' + C.ink + '" stroke-width="2"/>' +
-    tx(250, 176, '방향제어밸브', {a:'middle', size:12.5, b:1}) +
-    '<line x1="200" y1="112" x2="200" y2="80" stroke="' + C.ink + '" stroke-width="2"/>' +
-    '<line x1="300" y1="112" x2="300" y2="80" stroke="' + C.ink + '" stroke-width="2"/>' +
-    '<line x1="250" y1="158" x2="250" y2="196" stroke="' + C.ink + '" stroke-width="2"/>' +
-    '<path d="M232,196 L268,196 M238,204 L262,204 M244,212 L256,212" stroke="' + C.blue + '" stroke-width="2"/>' +
-    tx(250, 230, '공기 공급원', {a:'middle', size:12.5, b:1, c:C.blue}) +
-    box(360, 108, 130, 56, '#fef3c7', C.gold) +
-    tx(425, 128, '속도제어밸브', {a:'middle', size:12, b:1, c:C.gold}) +
-    tx(425, 148, '실린더 부착형 금지', {a:'middle', size:11.5, c:C.red}) +
-    box(30, 108, 130, 56, '#f0fdf4', C.green) +
-    tx(95, 128, '읽는 순서', {a:'middle', size:12.5, b:1, c:C.green}) +
-    tx(95, 148, '공급 → 밸브 → 실린더', {a:'middle', size:11, c:C.dim})),
+  svg:(window.FIG ? FIG.svgOf('circuit52', { labels: false }) : ''),
   cap:'회로도는 아래에 공급원, 위에 실린더를 그린다',
   pts:[
     '공압회로도는 <b>아래에 {{공기 공급원}}</b>, 위에 실린더를 두고 그린다. 읽을 때도 아래에서 위로 따라간다.',
@@ -325,24 +250,7 @@ var RAW = [
 
 {
   u:'② 제어작업', t:'배선 — 센서에서 단자대, 그리고 PLC',
-  svg: svg(520, 240,
-    box(30, 56, 120, 70, '#eff6ff', C.blue) +
-    tx(90, 80, '센서 · 스위치', {a:'middle', size:12.5, b:1, c:C.blue}) +
-    tx(90, 102, '갈 · 청 · 흑', {a:'middle', size:12, c:C.dim}) +
-    '<line x1="152" y1="90" x2="186" y2="90" stroke="' + C.ink + '" stroke-width="2" marker-end="url(#ar)"/>' +
-    box(190, 56, 120, 70, '#f0fdf4', C.green) +
-    tx(250, 80, '단자대', {a:'middle', size:13.5, b:1, c:C.green}) +
-    tx(250, 102, '중계 지점', {a:'middle', size:12, c:C.dim}) +
-    '<line x1="312" y1="90" x2="346" y2="90" stroke="' + C.ink + '" stroke-width="2" marker-end="url(#ar)"/>' +
-    box(350, 56, 140, 70, '#fef3c7', C.gold) +
-    tx(420, 80, 'PLC 입력', {a:'middle', size:13.5, b:1, c:C.gold}) +
-    tx(420, 102, '번지대로', {a:'middle', size:12, c:C.dim}) +
-    box(30, 140, 460, 44, '#fef2f2', C.red) +
-    tx(260, 158, '갈색 +  ·  청색 −  ·  흑색 신호', {a:'middle', size:14, b:1, c:C.red}) +
-    tx(260, 176, '반대로 꽂으면 센서가 망가질 수 있다', {a:'middle', size:12, c:C.dim}) +
-    box(30, 192, 460, 44, '#f9fafb', C.dim) +
-    tx(260, 212, '피복은 알맞게 벗기고 · 나사는 확실히 조인다', {a:'middle', size:12.5, b:1}) +
-    tx(260, 230, '동선이 삐져나오면 옆 단자와 단락된다', {a:'middle', size:12, c:C.dim})),
+  svg:(window.FIG ? FIG.svgOf('wiring', { labels: false }) : ''),
   cap:'배선은 채점에서 눈에 보이는 부분이다',
   pts:[
     '센서 신호는 <b>센서 → {{단자대}} → PLC 입력</b>으로 간다. 단자대는 중계 지점이다.',
