@@ -141,7 +141,7 @@ th{background:var(--panel2);font-weight:800;color:var(--si)}
 <div class="topbar"><div class="topin">
   <div class="brand">반도체설비보전 <span style="color:var(--air)">실기</span> 마스터
     <small>조립작업 1시간 · 제어작업 2시간 · 공개문제 기준</small></div>
-  <button class="tbtn" id="btnHome">🏠 홈</button>
+  <button class="tbtn" id="btnHome">🏠 처음으로</button>
 </div></div>
 
 <div class="wrap">
@@ -529,7 +529,7 @@ function renderSim(){
       램프 조건이 어느 쪽인지 표에서 꼭 확인하세요.</div>
   </div>`;
   foot(`<button class="btn ghost" onclick="openCtl(${sim.i})">📄 과제 전문 보기</button>
-        <button class="btn ghost" onclick="goHome()">🏠 홈으로</button>`);
+        <button class="btn ghost" onclick="goHome()">🏠 처음으로</button>`);
   resetSim();
   $('simGo').onclick=runSim; $('simRst').onclick=()=>{stopSim();resetSim();$('slog').textContent='▶ 시작을 누르세요';};
 }
@@ -606,7 +606,7 @@ function renderOrder(){
     <div id="oexp"></div>
   </div>`;
   foot(og.done?`<button class="btn ghost" onclick="startOrder()">🔁 다른 세트</button>
-        <button class="btn" onclick="goHome()">🏠 홈으로</button>`:'');
+        <button class="btn" onclick="goHome()">🏠 처음으로</button>`:'');
   $('pool').querySelectorAll('.chip').forEach(el=>el.onclick=()=>{
     if(og.done) return;
     const p=og.pool.splice(+el.dataset.i,1)[0];
@@ -807,7 +807,7 @@ function gameResult(title, ok, tot, wrong, retry, score){
       extra:['실기 과제 수행'],
       detail:title+(rk?` · ${rk.tierAfter.full} ${rk.after}RP`:'')});
   };
-  foot(`<button class="btn ghost" id="rr">🔁 다시</button><button class="btn" onclick="goHome()">🏠 홈으로</button>`);
+  foot(`<button class="btn ghost" id="rr">🔁 다시</button><button class="btn" onclick="goHome()">🏠 처음으로</button>`);
   $('rr').onclick=retry;
   // 승급 연출
   if(rk&&rk.tierUp&&window.FX&&FX.banner)
@@ -888,7 +888,7 @@ function openRank(){
     <div class="rowbtn"><button class="btn ghost" id="rkReset">↺ 계급 초기화</button></div>
     <div class="muted" style="margin-top:6px">이 기기에만 저장됩니다. 초기화하면 되돌릴 수 없습니다.</div>
   </div>`;
-  foot(`<button class="btn" onclick="goHome()">🏠 홈으로</button>`);
+  foot(`<button class="btn" onclick="goHome()">🏠 처음으로</button>`);
   $('rkReset').onclick=()=>{ if(confirm('계급과 RP를 모두 초기화할까요?')){ Rank.reset(); openRank(); } };
 }
 
