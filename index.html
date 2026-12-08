@@ -19,17 +19,17 @@
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <style>
 :root{
-  --bg:#0c1017; --panel:#161c27; --panel2:#1e2634; --line:#2c3648;
-  --ink:#e9eefa; --dim:#98a5bd; --dim2:#65708a;
-  --si:#7cc6ff; --si2:#3b9bff; --steel:#c9d6e6;
-  --air:#57e0c8;
-  --good:#3ad995; --bad:#ff5f6d; --gold:#ffd166; --warn:#ffa53b;
+  --bg:#f6f7fb; --panel:#ffffff; --panel2:#f3f5fa; --line:#e8ebf2;
+  --ink:#2b2f3a; --dim:#5f667a; --dim2:#919aae;
+  --si:#0291ff; --si2:#2791ff; --steel:#c9d6e6;
+  --air:#1d9f88;
+  --good:#1fa26a; --bad:#ff4b5a; --gold:#b88000; --warn:#d47300;
   --r:16px; --sh:0 10px 30px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{font-family:"Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-serif;
-  background:radial-gradient(1200px 700px at 50% -180px,#16202f 0%,var(--bg) 62%);
+  background:radial-gradient(1200px 700px at 50% -180px,#eef1f7 0%,var(--bg) 62%);
   color:var(--ink);min-height:100vh;font-size:15px;line-height:1.65}
 .wrap{max-width:760px;margin:0 auto;padding:0 13px 120px}
 
@@ -39,7 +39,7 @@ body{font-family:"Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-se
    도구바 높이는 화면 폭에 따라 71~100px 로 달라지므로 넉넉히 110px 로 올린다.
    슬라이드를 열었을 때만 올린다 — 평소에는 원래 자리에 있어야 다른 단추와 안 겹친다. */
 body.bp-open #fxSnd{bottom:110px !important}
-.topbar{position:sticky;top:0;z-index:40;background:rgba(12,16,23,.93);
+.topbar{position:sticky;top:0;z-index:40;background:rgba(244,246,249,.93);
   backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topin{max-width:760px;margin:0 auto;padding:9px 13px;display:flex;align-items:center;gap:9px}
 .brand{font-weight:900;font-size:15px;letter-spacing:-.3px}
@@ -61,11 +61,11 @@ h1 span{color:var(--si)}
 .big i{font-style:normal;color:var(--dim);font-size:12.5px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 @media (max-width:560px){.grid2{grid-template-columns:1fr}}
-.btn{background:linear-gradient(180deg,var(--si2),#2a7fd6);border:0;color:#04121f;
+.btn{background:linear-gradient(180deg,var(--si2),#2a7fd6);border:0;color:#f3f7fa;
   border-radius:12px;padding:12px 16px;font-size:14.5px;font-weight:900;cursor:pointer}
 .btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 .btn:disabled{opacity:.42;filter:grayscale(.6);cursor:default}
-.foot{position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(12,16,23,.95);
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(244,246,249,.95);
   backdrop-filter:blur(8px);border-top:1px solid var(--line)}
 .footin{max-width:760px;margin:0 auto;padding:10px 13px;display:flex;gap:9px}
 .footin .btn{flex:1}
@@ -75,19 +75,19 @@ h1 span{color:var(--si)}
 @media (max-width:900px){ .footin{padding-right:130px} }
 .hi{color:var(--si)}
 ul{margin:8px 0;padding-left:19px}li{margin:5px 0}
-.tipbox{margin-top:11px;background:#101a26;border:1px solid var(--line);border-left:3px solid var(--gold);
-  border-radius:10px;padding:10px 12px;font-size:13.5px;color:#dbe7f7}
-.warnbox{margin-top:11px;background:#20131a;border:1px solid #4a2733;border-left:3px solid var(--bad);
+.tipbox{margin-top:11px;background:#f0f4f9;border:1px solid var(--line);border-left:3px solid var(--gold);
+  border-radius:10px;padding:10px 12px;font-size:13.5px;color:#1e334f}
+.warnbox{margin-top:11px;background:#f7f2f5;border:1px solid #f2e7eb;border-left:3px solid var(--bad);
   border-radius:10px;padding:10px 12px;font-size:13.5px}
-.exp{margin-top:10px;background:#101a26;border:1px solid var(--line);border-radius:10px;
+.exp{margin-top:10px;background:#f0f4f9;border:1px solid var(--line);border-radius:10px;
   padding:11px 12px;font-size:13.5px;line-height:1.7}
 /* 문항 */
 .qtext{font-size:16px;font-weight:800;line-height:1.55;margin-bottom:12px}
 .opt{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);
   color:var(--ink);border-radius:12px;padding:11px 13px;margin:7px 0;cursor:pointer;font-size:14.5px;transition:.12s}
 .opt:hover{border-color:var(--si)}
-.opt.ok{background:rgba(58,217,149,.14);border-color:var(--good)}
-.opt.no{background:rgba(255,95,109,.14);border-color:var(--bad)}
+.opt.ok{background:rgba(31,162,106,.14);border-color:var(--good)}
+.opt.no{background:rgba(255,75,90,.14);border-color:var(--bad)}
 .opt.dim{opacity:.45}
 /* 도면·도해 */
 .lfigs{margin:14px 0 6px}
@@ -101,7 +101,7 @@ ul{margin:8px 0;padding-left:19px}li{margin:5px 0}
 .chip{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:6px 10px;
   font-size:13px;font-weight:700;cursor:pointer}
 .chip:hover{border-color:var(--si)}
-.chip.on{background:rgba(124,198,255,.16);border-color:var(--si);color:var(--si)}
+.chip.on{background:rgba(2,145,255,.16);border-color:var(--si);color:var(--si)}
 table{width:100%;border-collapse:collapse;margin:9px 0;font-size:13.5px}
 th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
 th{background:var(--panel2);font-weight:800;color:var(--si)}
@@ -110,32 +110,52 @@ th{background:var(--panel2);font-weight:800;color:var(--si)}
 .dot.on{background:var(--si)}
 .score{font-size:13px;color:var(--dim);text-align:right}
 /* 시뮬레이터 */
-.simwrap{background:#0e1723;border:1px solid var(--line);border-radius:14px;padding:14px 12px;margin:10px 0}
+.simwrap{background:#f0f4f9;border:1px solid var(--line);border-radius:14px;padding:14px 12px;margin:10px 0}
 .cyl{display:flex;align-items:center;gap:9px;margin:11px 0}
 .cyl .nm{width:58px;font-size:12.5px;font-weight:800;color:var(--dim)}
-.track{position:relative;flex:1;height:26px;background:#0a1119;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.track{position:relative;flex:1;height:26px;background:#f3f6fa;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .rod{position:absolute;top:5px;left:4px;height:14px;width:22px;background:linear-gradient(180deg,#dbe7f7,#93a6c2);
   border-radius:4px;transition:transform .55s cubic-bezier(.4,.1,.3,1)}
 .track.ext .rod{transform:translateX(calc(100% * 0 + var(--go,150px)))}
 .lamps{display:flex;gap:12px;justify-content:center;margin:14px 0 4px}
-.lamp{width:40px;height:40px;border-radius:99px;border:2px solid var(--line);background:#0a1119;
+.lamp{width:40px;height:40px;border-radius:99px;border:2px solid var(--line);background:#f3f6fa;
   display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--dim2);transition:.15s}
-.lamp.on.G{background:#3ad995;border-color:#7dffc4;color:#04231a;box-shadow:0 0 18px #3ad99588}
-.lamp.on.Y{background:#ffd166;border-color:#ffe6a8;color:#241c00;box-shadow:0 0 18px #ffd16688}
-.lamp.on.R{background:#ff5f6d;border-color:#ffb0b6;color:#2a0409;box-shadow:0 0 18px #ff5f6d88}
+.lamp.on.G{background:#1fa26a;border-color:#00a65b;color:#f2faf8;box-shadow:0 0 18px #3ad99588}
+.lamp.on.Y{background:#b88000;border-color:#bc8600;color:#faf9f3;box-shadow:0 0 18px #ffd16688}
+.lamp.on.R{background:#ff4b5a;border-color:#ff4a58;color:#2a0409;box-shadow:0 0 18px #ff5f6d88}
 .steplog{font-size:12.5px;color:var(--dim);min-height:20px;text-align:center;margin-top:8px}
 /* 순서 게임 */
 .slot{min-height:44px;border:1.5px dashed var(--line);border-radius:11px;padding:7px 9px;margin:6px 0;
   font-size:13.5px;display:flex;align-items:center;gap:8px;color:var(--dim2)}
 .slot.filled{border-style:solid;background:var(--panel2);color:var(--ink)}
-.slot.ok{border-color:var(--good);background:rgba(58,217,149,.12)}
-.slot.no{border-color:var(--bad);background:rgba(255,95,109,.12)}
+.slot.ok{border-color:var(--good);background:rgba(31,162,106,.12)}
+.slot.no{border-color:var(--bad);background:rgba(255,75,90,.12)}
 .slot .no-{color:var(--si);font-weight:800;min-width:18px}
 .bar{height:7px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
 .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--si2),var(--air));width:0;transition:width .3s}
 .muted{color:var(--dim2);font-size:12px}
 .rowbtn{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
 .rowbtn .btn{flex:1;min-width:120px;padding:10px 12px;font-size:13.5px}
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn.sec:not(:disabled){box-shadow:0 4px 0 #dfe3ec}
+  .btn.green:not(:disabled){box-shadow:0 4px 0 #11803a}
+  .btn.red:not(:disabled){box-shadow:0 4px 0 #b8304a}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
+  /* 수업 슬라이드 칠판은 예전 어두운 변수 그대로 */
+  #bp,#bp-menu,.bp-ov{--bg:#0c1017;--panel:#161c27;--panel2:#1e2634;--line:#2c3648;--ink:#e9eefa;--dim:#98a5bd;--dim2:#65708a;--si:#7cc6ff;--si2:#3b9bff;--steel:#c9d6e6;--air:#57e0c8;--good:#3ad995;--bad:#ff5f6d;--gold:#ffd166;--warn:#ffa53b;--r:16px;--sh:0 10px 30px rgba(0,0,0,.45)}
 </style>
 
 <div class="topbar"><div class="topin">
@@ -787,7 +807,7 @@ function gameResult(title, ok, tot, wrong, retry, score){
   // 결과 제출 버튼 — ?rc=<교사 Apps Script exec> 로 열었을 때만 보입니다
   const hasRC=(window.ResultCollector&&ResultCollector.config&&ResultCollector.config.endpoint)||/[?&]rc=/.test(location.search);
   /* 제출 버튼은 ?rc= 링크가 아니어도 항상 보인다 (규약 §1 ③) */
-  $('rcbox').innerHTML=`<button class="btn" id="rcGo" style="width:100%;background:linear-gradient(180deg,#3ad995,#22a873)">📨 선생님께 결과 제출</button>`;
+  $('rcbox').innerHTML=`<button class="btn" id="rcGo" style="width:100%;background:linear-gradient(180deg,#1fa26a,#20a06d)">📨 선생님께 결과 제출</button>`;
   $('rcGo').onclick=()=>{
     if(!hasRC){
       alert(['이 링크로는 제출이 되지 않아요.','',
@@ -860,7 +880,7 @@ function openRank(){
       <tr><th>계급</th><th>필요 RP</th></tr>
       ${Rank.tiers.map((t,i)=>{
         const nx=Rank.tiers[i+1];
-        return `<tr style="${i===r.tier.idx?'background:rgba(124,198,255,.10)':''}">
+        return `<tr style="${i===r.tier.idx?'background:rgba(2,145,255,.10)':''}">
           <td>${t.icon} <b style="color:${t.c}">${t.name}</b>${i===r.tier.idx?' <span class="muted">← 현재</span>':''}</td>
           <td>${t.min} ${nx?`~ ${nx.min-1}`:'이상'}</td></tr>`;}).join('')}
     </table>
