@@ -879,7 +879,7 @@ function openRank(){
       ${Rank.tiers.map((t,i)=>{
         const nx=Rank.tiers[i+1];
         return `<tr style="${i===r.tier.idx?'background:rgba(2,145,255,.10)':''}">
-          <td>${t.icon} <b style="color:${t.c}">${t.name}</b>${i===r.tier.idx?' <span class="muted">← 현재</span>':''}</td>
+          <td>${t.icon} <b style="color:color-mix(in srgb,${t.c} 55%,#1c2430)">${t.name}</b>${i===r.tier.idx?' <span class="muted">← 현재</span>':''}</td>
           <td>${t.min} ${nx?`~ ${nx.min-1}`:'이상'}</td></tr>`;}).join('')}
     </table>
     <div class="muted" style="margin-top:7px">골드부터는 세부 계급이 Ⅳ→Ⅰ로 나뉩니다.</div>
