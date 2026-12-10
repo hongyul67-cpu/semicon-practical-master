@@ -360,6 +360,7 @@ function goHome(){
     <button class="big" onclick="openAsm(0)"><b>📐 조립 도면 12장</b><i>공개도면 전체 · 치수표 함께 보기</i></button>
     <button class="big" onclick="startAsmGame()"><b>🎯 도면 치수 읽기</b><i>도면 보고 치수 맞히기 · 12문항</i></button>
     <button class="big" onclick="openCtl(0)"><b>⚙️ 제어 과제 12세트</b><i>배치도·회로도·선도·부가조건 전체</i></button>
+    <a class="big" href="control-sheet.html" target="_blank" rel="noopener"><b>제어 과제 관찰 학습지</b><i>세트별 예상과 관찰 · A4 한 쪽</i></a>
     <button class="big" onclick="openSim(0)"><b>🕹️ 동작 시뮬레이터</b><i>테스트동작을 눈으로 확인</i></button>
     <button class="big" onclick="startOrder()"><b>🧩 동작 순서 맞추기</b><i>제어요소 순서를 세우는 게임</i></button>
     <button class="big" onclick="startFail()"><b>🚫 실격조건 O·X</b><i>떨어지는 조건만 골라내기</i></button>
@@ -492,6 +493,7 @@ function renderCtl(){
   <h1 style="font-size:20px">⚙️ 제어 과제 <span>${c.n}세트</span></h1>
   <div class="sub">공개문제 12세트 · 실제 시험은 이 중 하나가 나옵니다</div>
   <div class="chips">${CTL.map((x,i)=>`<div class="chip ${i===ctlI?'on':''}" onclick="openCtl(${i})">${x.n}</div>`).join('')}</div>
+  <p><a class="btn ghost" target="_blank" rel="noopener" href="control-sheet.html?set=${c.n}">${c.n}세트 관찰 학습지 열기</a></p>
 
   <div class="card">
     <div class="pill">스위치 1 · 테스트 동작</div>
@@ -541,6 +543,7 @@ function renderSim(){
   <h1 style="font-size:20px">🕹️ 동작 시뮬레이터 <span>${c.n}세트</span></h1>
   <div class="sub">스위치 1 — 테스트 동작을 눈으로 확인합니다</div>
   <div class="chips">${CTL.map((x,i)=>`<div class="chip ${i===sim.i?'on':''}" onclick="openSim(${i})">${x.n}</div>`).join('')}</div>
+  <p><a class="btn ghost" target="_blank" rel="noopener" href="control-sheet.html?set=${c.n}">${c.n}세트 관찰 학습지 열기</a></p>
   <div class="card">
     <div class="pill">동작</div>
     <p style="margin:8px 0 2px"><b class="hi">${c.act}</b></p>

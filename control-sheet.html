@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제어 과제 관찰 학습지 · 반도체설비보전 실기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d31;background:#eef2f1;font:16px/1.5 system-ui,"맑은 고딕",sans-serif}
+nav,main{max-width:820px;margin:1rem auto;background:#fff;padding:1.2rem}nav{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+a{color:#005b57}button,select{font:inherit;padding:.3rem .6rem}button{background:#005b57;color:#fff;border:0;border-radius:4px;cursor:pointer}
+h1{font-size:1.6rem;margin:0}h2{font-size:1.12rem;margin:1.2rem 0 .3rem}p{margin:.45rem 0}.info{padding:.55rem 0;border-block:1px solid #8c9f9c}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:.6rem 0}td,th{border:1px solid #6b8581;padding:.4rem}th{background:#e9f1ee}th:first-child{width:12%}tbody td{height:3.2rem}.line{height:2.1rem;border-bottom:1px solid #849490}
+@page{size:A4 portrait;margin:14mm}
+@media print{body{background:white;color:black;font:10.8pt/1.4 "맑은 고딕",sans-serif}main{max-width:none;margin:0;padding:0}nav{display:none}tbody td{height:15mm}h2{margin:5mm 0 2mm}.line{height:8mm}th{background:white}}
+</style></head><body>
+<nav><a href="index.html">반도체설비보전 실기</a><label>제어 과제 <select id="sets"></select></label><button type="button" onclick="window.print()">현재 세트 인쇄</button></nav>
+<main><h1>제어 과제 <span id="num"></span>세트 · 예상과 관찰</h1>
+<p>반 ______　번호 ______　이름 ______________　실습일 __________</p>
+<p class="info"><b>스위치 1 테스트 동작</b>　<span id="pieces"></span></p>
+<h2>1. 동작을 예상한 뒤 비교하기</h2>
+<p>과제의 조건을 읽고 예상 칸을 먼저 채우세요. 각 단계에서 움직이는 실린더 번호와 방향(전진·후진), 켜지는 램프 색을 적습니다. 동시에 움직이면 같은 칸에 기록하세요.</p>
+<table><thead><tr><th scope="col">단계</th><th scope="col">내 예상</th><th scope="col">시뮬레이터에서 본 동작</th><th scope="col">실제 장비에서 본 동작</th></tr></thead><tbody id="steps"></tbody></table>
+<p>실제 장비 관찰　□ 실시　□ 미실시　　관찰하지 못한 칸에는 ‘미관찰’이라고 쓰세요.</p>
+<h2>2. 근거로 설명하기</h2>
+<p>예상과 처음 달랐던 단계는? 모두 같았다면 가장 확실하게 확인한 단계를 고르세요.</p><div class="line"></div>
+<p>그때 어느 실린더의 움직임이나 램프의 변화를 보고 판단했나요?</p><div class="line"></div>
+<p>시뮬레이터와 장비를 비교해 같거나 달랐던 점, 또는 다음 실습에서 확인할 점은?</p><div class="line"></div>
+</main>
+<script src="silgi.js"></script>
+<script>
+const picker=document.getElementById('sets');
+for(const task of CTL) picker.add(new Option(task.n+'세트',task.n));
+function renderSheet(){
+  const task=CTL.find(t=>t.n===Number(new URL(location.href).searchParams.get('set'))) || CTL[0];
+  picker.value=task.n;
+  document.getElementById('num').textContent=task.n;
+  document.title='제어 과제 '+task.n+'세트 · 예상과 관찰';
+  document.getElementById('pieces').textContent=task.cyl+' / '+task.lamp;
+  const table=document.getElementById('steps');
+  table.replaceChildren();
+  for(let i=0;i<CTL_STEPS[task.n].steps.length;i++){
+    const row=table.insertRow(), heading=document.createElement('th');
+    heading.scope='row';heading.textContent=i+1;row.append(heading);
+    for(let j=0;j<3;j++) row.insertCell();
+  }
+}
+picker.onchange=()=>{const u=new URL(location.href);u.searchParams.set('set',picker.value);location.replace(u.href);};
+renderSheet();
+</script></body></html>
