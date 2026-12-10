@@ -534,20 +534,20 @@ function renderCtl(){
 }
 
 /* ═══════ 동작 시뮬레이터 ═══════ */
-let sim={i:0,timer:null,step:-1,blink:null};
-function openSim(i){ stopSim(); sim.i=i; sim.step=-1; renderSim(); }
+let sim={i:0,timer:null,blink:null};
+function openSim(i, explain=false){ stopSim(); sim.i=i; renderSim(explain); }
 function stopSim(){ if(sim.timer){clearTimeout(sim.timer);sim.timer=null;} if(sim.blink){clearInterval(sim.blink);sim.blink=null;} }
-function renderSim(){
+function renderSim(explain){
   const c=CTL[sim.i], sp=CTL_STEPS[c.n];
   $('sc').innerHTML=`
   <h1 style="font-size:20px">🕹️ 동작 시뮬레이터 <span>${c.n}세트</span></h1>
   <div class="sub">스위치 1 — 테스트 동작을 눈으로 확인합니다</div>
-  <div class="chips">${CTL.map((x,i)=>`<div class="chip ${i===sim.i?'on':''}" onclick="openSim(${i})">${x.n}</div>`).join('')}</div>
+  <div class="chips">${CTL.map((x,i)=>`<button class="chip ${i===sim.i?'on':''}" onclick="openSim(${i},${explain})">${x.n}</button>`).join('')}</div>
   <p><a class="btn ghost" target="_blank" rel="noopener" href="control-sheet.html?set=${c.n}">${c.n}세트 관찰 학습지 열기</a></p>
   <div class="card">
-    <div class="pill">동작</div>
-    <p style="margin:8px 0 2px"><b class="hi">${c.act}</b></p>
-    <p class="muted" style="margin:0">${c.rule}</p>
+    ${explain?`<div class="pill">동작 설명</div><p><b class="hi">${c.act}</b></p>`:
+      '<h2>다음 동작 예측전</h2><p>학습지에 예상한 실린더와 방향을 적고 선택하세요. 짝은 재생 중에 켜지는 램프를 확인하세요.</p>'}
+    <p class="muted">램프 조건 · ${c.rule}</p>
     <div class="simwrap">
       <div class="lamps">
         <div class="lamp G" id="lG">녹</div><div class="lamp Y" id="lY">황</div><div class="lamp R" id="lR">적</div>
@@ -556,16 +556,18 @@ function renderSim(){
         <div class="track" id="tk${n}"><div class="rod" id="rd${n}"></div></div></div>`).join('')}
       <div class="steplog" id="slog">▶ 시작을 누르세요</div>
     </div>
-    <div class="rowbtn">
+    ${explain?`<div class="rowbtn">
       <button class="btn" id="simGo">▶ 스위치 1 (테스트 동작)</button>
       <button class="btn ghost" id="simRst">↺ 초기화</button>
-    </div>
+    </div>`:'<div id="prediction"></div>'}
     <div class="tipbox">💡 로드가 <b>움직이는 동안</b>이 “전진 중 / 후진 중”, <b>끝에서 멈춘 상태</b>가 “전진완료 / 후진완료”입니다.
       램프 조건이 어느 쪽인지 표에서 꼭 확인하세요.</div>
   </div>`;
-  foot(`<button class="btn ghost" onclick="openCtl(${sim.i})">📄 과제 전문 보기</button>
-        <button class="btn ghost" onclick="goHome()">🏠 처음으로</button>`);
+  foot(`<button class="btn ghost" onclick="openSim(${sim.i},${!explain})">${explain?'예상하고 한 단계씩 재생':'동작 설명 · 전체 재생'}</button>
+        <button class="btn ghost" onclick="stopSim();openCtl(${sim.i})">📄 과제 전문 보기</button>
+        <button class="btn ghost" onclick="stopSim();goHome()">🏠 처음으로</button>`);
   resetSim();
+  if(!explain){predictionGame(sp);return;}
   $('simGo').onclick=runSim; $('simRst').onclick=()=>{stopSim();resetSim();$('slog').textContent='▶ 시작을 누르세요';};
 }
 function resetSim(){
@@ -593,6 +595,44 @@ function lampFor(sp, moving){ // moving = {c:[..], d:'ext'|'ret'}
   });
   return on;
 }
+const lampNames={G:'녹색',Y:'황색',R:'적색'};
+function playStep(sp,k){
+  const s=sp.steps[k], on=lampFor(sp,s);
+  for(const L of Object.keys(lampNames)) $('l'+L).classList.toggle('on',on.has(L));
+  s.c.forEach(n=>setRod(n,s.d==='ext'));
+  const lamps=[...on].map(L=>lampNames[L]).join('·') || '없음';
+  $('slog').textContent=(k+1)+'단계 · 실린더 '+s.c.join('·')+' '+(s.d==='ext'?'전진':'후진')+' 중 · 점등 램프 '+lamps;
+}
+function predictionGame(sp){
+  const host=$('prediction');
+  const cylinders=[...new Set(sp.steps.flatMap(s=>s.c))].sort();
+  let k=0, hits=0;
+  function ask(){
+    const clue=[...lampFor(sp,sp.steps[k])].map(L=>lampNames[L]).join('·') || '없음';
+    host.innerHTML=`<h3 tabindex="-1">${k+1} / ${sp.steps.length}단계 · 다음 동작은?</h3>
+      <p>현재 위치와 램프 조건을 비교하세요. 다음 동작 중 점등될 램프 단서 · ${clue}</p>
+      <fieldset><legend>움직일 실린더 모두 선택</legend>${cylinders.map(n=>`<label><input type="checkbox" value="${n}"> 실린더 ${n} </label>`).join('')}</fieldset>
+      <fieldset><legend>이동 방향</legend><label><input type="radio" name="simDir" value="ext"> 전진 </label><label><input type="radio" name="simDir" value="ret"> 후진 </label></fieldset>
+      <button class="btn" id="stepPlay" disabled>예상 확정 · 한 단계 재생</button>`;
+    const picked=()=>Array.from(host.querySelectorAll('input[type=checkbox]:checked'),x=>Number(x.value));
+    const direction=()=>host.querySelector('input[name=simDir]:checked')?.value;
+    host.onchange=()=>{$('stepPlay').disabled=!picked().length||!direction();};
+    $('stepPlay').onclick=()=>{
+      const chosen=picked(), dir=direction(), s=sp.steps[k];
+      const correct=dir===s.d && chosen.length===s.c.length && chosen.every(n=>s.c.includes(n));
+      if(correct) hits++;
+      playStep(sp,k);
+      host.onchange=null;
+      host.innerHTML=`<div class="tipbox" role="status"><b>${correct?'예상 적중':'예상과 관찰 비교'}</b><br>내 예상 · 실린더 ${chosen.join('·')} ${dir==='ext'?'전진':'후진'}<br>관찰 · ${$('slog').textContent}</div>
+        <p>학습지에 실제로 움직인 실린더와 점등 램프를 적으세요.</p>
+        ${k+1<sp.steps.length?'<button class="btn" id="nextGuess">역할 바꿔 다음 단계 예상</button>':`<b>관찰 완료 · 첫 예상 적중 ${hits}/${sp.steps.length}</b> <button class="btn" id="restartGuess">다시 도전</button>`}`;
+      if($('nextGuess')) $('nextGuess').onclick=()=>{k++;ask();host.querySelector('h3').focus();};
+      else $('restartGuess').onclick=()=>openSim(sim.i);
+    };
+  }
+  $('slog').textContent='현재 실린더 위치 · '+cylinders.map(n=>n+'번 '+($('tk'+n).dataset.ext==='1'?'전진 끝':'후진 끝')).join(', ');
+  ask();
+}
 function runSim(){
   stopSim(); resetSim();
   const c=CTL[sim.i], sp=CTL_STEPS[c.n];
@@ -604,13 +644,7 @@ function runSim(){
       if(window.FX)FX.burst&&FX.burst({type:'ok'});
       return;
     }
-    const s=sp.steps[k];
-    const on=lampFor(sp,s);
-    ['G','Y','R'].forEach(L=>$('l'+L).classList.toggle('on',on.has(L)));
-    s.c.forEach(n=>setRod(n, s.d==='ext'));
-    const names={G:'녹색',Y:'황색',R:'적색'};
-    $('slog').innerHTML=`${k+1}단계 · 실린더${s.c.join('·')} <b class="hi">${s.d==='ext'?'전진':'후진'} 중</b>`
-      +(on.size?` · ${[...on].map(L=>names[L]).join('·')}램프 점등`:'');
+    playStep(sp,k);
     k++; sim.timer=setTimeout(go,900);
   };
   go();
