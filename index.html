@@ -543,6 +543,7 @@ function renderSim(explain){
   <h1 style="font-size:20px">🕹️ 동작 시뮬레이터 <span>${c.n}세트</span></h1>
   <div class="sub">스위치 1 — 테스트 동작을 눈으로 확인합니다</div>
   <div class="chips">${CTL.map((x,i)=>`<button class="chip ${i===sim.i?'on':''}" onclick="openSim(${i},${explain})">${x.n}</button>`).join('')}</div>
+  <p><button class="btn ghost" id="simMode" onclick="openSim(${sim.i},${!explain})">${explain?'예상하고 한 단계씩 재생':'동작 설명 · 전체 재생'}</button></p>
   <p><a class="btn ghost" target="_blank" rel="noopener" href="control-sheet.html?set=${c.n}">${c.n}세트 관찰 학습지 열기</a></p>
   <div class="card">
     ${explain?`<div class="pill">동작 설명</div><p><b class="hi">${c.act}</b></p>`:
@@ -563,8 +564,7 @@ function renderSim(explain){
     <div class="tipbox">💡 로드가 <b>움직이는 동안</b>이 “전진 중 / 후진 중”, <b>끝에서 멈춘 상태</b>가 “전진완료 / 후진완료”입니다.
       램프 조건이 어느 쪽인지 표에서 꼭 확인하세요.</div>
   </div>`;
-  foot(`<button class="btn ghost" onclick="openSim(${sim.i},${!explain})">${explain?'예상하고 한 단계씩 재생':'동작 설명 · 전체 재생'}</button>
-        <button class="btn ghost" onclick="stopSim();openCtl(${sim.i})">📄 과제 전문 보기</button>
+  foot(`<button class="btn ghost" onclick="stopSim();openCtl(${sim.i})">📄 과제 전문 보기</button>
         <button class="btn ghost" onclick="stopSim();goHome()">🏠 처음으로</button>`);
   resetSim();
   if(!explain){predictionGame(sp);return;}
