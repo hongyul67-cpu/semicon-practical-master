@@ -138,6 +138,10 @@ th{background:var(--panel2);font-weight:800;color:var(--si)}
 .lamp.on.Y{background:#b88000;border-color:#bc8600;color:#faf9f3;box-shadow:0 0 18px #ffd16688}
 .lamp.on.R{background:#ff4b5a;border-color:#ff4a58;color:#2a0409;box-shadow:0 0 18px #ff5f6d88}
 .steplog{font-size:12.5px;color:var(--dim);min-height:20px;text-align:center;margin-top:8px}
+#prediction form fieldset{min-width:0;margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:12px}
+#prediction form label{display:block;margin:8px 0;font-weight:700}
+#prediction form input,#prediction textarea{display:block;width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+#prediction textarea{min-height:4.5em;resize:vertical}
 /* 순서 게임 */
 .slot{min-height:44px;border:1.5px dashed var(--line);border-radius:11px;padding:7px 9px;margin:6px 0;
   font-size:13.5px;display:flex;align-items:center;gap:8px;color:var(--dim2)}
@@ -361,7 +365,7 @@ function goHome(){
     <button class="big" onclick="startAsmGame()"><b>🎯 도면 치수 읽기</b><i>도면 보고 치수 맞히기 · 12문항</i></button>
     <button class="big" onclick="openCtl(0)"><b>⚙️ 제어 과제 12세트</b><i>배치도·회로도·선도·부가조건 전체</i></button>
     <a class="big" href="control-sheet.html" target="_blank" rel="noopener"><b>제어 과제 관찰 학습지</b><i>세트별 예상과 관찰 · A4 한 쪽</i></a>
-    <button class="big" onclick="openSim(0)"><b>🕹️ 동작 시뮬레이터</b><i>테스트동작을 눈으로 확인</i></button>
+    <button class="big" onclick="openSim(0)"><b>🕹️ 동작 시뮬레이터 · 예측 과제</b><i>첫 예상과 관찰을 비교하고 답안 파일 받기</i></button>
     <button class="big" onclick="startOrder()"><b>🧩 동작 순서 맞추기</b><i>제어요소 순서를 세우는 게임</i></button>
     <button class="big" onclick="startFail()"><b>🚫 실격조건 O·X</b><i>떨어지는 조건만 골라내기</i></button>
   </div>
@@ -547,7 +551,8 @@ function renderSim(explain){
   <p><a class="btn ghost" target="_blank" rel="noopener" href="control-sheet.html?set=${c.n}">${c.n}세트 관찰 학습지 열기</a></p>
   <div class="card">
     ${explain?`<div class="pill">동작 설명</div><p><b class="hi">${c.act}</b></p>`:
-      '<h2>다음 동작 예측전</h2><p>학습지에 예상한 실린더와 방향을 적고 선택하세요. 짝은 재생 중에 켜지는 램프를 확인하세요.</p>'}
+      `<h2>다음 동작 예측전</h2><p>실린더와 방향을 예상하고 한 단계씩 재생하세요. 마지막에 각 단계의 관찰 근거를 적고 제출용 파일을 저장하세요.</p>
+       <p><a href="?assignment=prediction&amp;set=${c.n}" target="_blank" rel="noopener">${c.n}세트 과제 링크</a> · <a href="https://hongyul67-cpu.github.io/cheolgyoan-master/grade-practical.html" target="_blank" rel="noopener">교사용 파일 채점</a></p>`}
     <p class="muted">램프 조건 · ${c.rule}</p>
     <div class="simwrap">
       <div class="lamps">
@@ -606,6 +611,7 @@ function playStep(sp,k){
 function predictionGame(sp){
   const host=$('prediction');
   const cylinders=[...new Set(sp.steps.flatMap(s=>s.c))].sort();
+  const records=[];
   let k=0, hits=0;
   function ask(){
     const clue=[...lampFor(sp,sp.steps[k])].map(L=>lampNames[L]).join('·') || '없음';
@@ -622,16 +628,57 @@ function predictionGame(sp){
       const correct=dir===s.d && chosen.length===s.c.length && chosen.every(n=>s.c.includes(n));
       if(correct) hits++;
       playStep(sp,k);
+      records.push({prediction:'실린더 '+chosen.join('·')+' '+(dir==='ext'?'전진':'후진'), observed:$('slog').textContent});
       host.onchange=null;
       host.innerHTML=`<div class="tipbox" role="status"><b>${correct?'예상 적중':'예상과 관찰 비교'}</b><br>내 예상 · 실린더 ${chosen.join('·')} ${dir==='ext'?'전진':'후진'}<br>관찰 · ${$('slog').textContent}</div>
         <p>학습지에 실제로 움직인 실린더와 점등 램프를 적으세요.</p>
         ${k+1<sp.steps.length?'<button class="btn" id="nextGuess">역할 바꿔 다음 단계 예상</button>':`<b>관찰 완료 · 첫 예상 적중 ${hits}/${sp.steps.length}</b> <button class="btn" id="restartGuess">다시 도전</button>`}`;
       if($('nextGuess')) $('nextGuess').onclick=()=>{k++;ask();host.querySelector('h3').focus();};
-      else $('restartGuess').onclick=()=>openSim(sim.i);
+      else {
+        $('restartGuess').onclick=()=>openSim(sim.i);
+        predictionAnswerForm(host, CTL[sim.i].n, records);
+      }
     };
   }
   $('slog').textContent='현재 실린더 위치 · '+cylinders.map(n=>n+'번 '+($('tk'+n).dataset.ext==='1'?'전진 끝':'후진 끝')).join(', ');
   ask();
+}
+function predictionAnswerForm(host, setNumber, records){
+  const form=document.createElement('form');
+  const task='반도체 제어 동작 예측 '+setNumber+'세트';
+  const id=crypto.randomUUID();
+  form.innerHTML=`<h3>제출용 답안 파일</h3>
+    ${records.map((r,i)=>`<fieldset><legend>${i+1}단계 · 예상과 관찰</legend>
+      <p>내 첫 예상 · ${r.prediction}<br>재생 결과 · ${r.observed}</p>
+      <label>내가 관찰한 근거 또는 수정한 생각<textarea name="note${i}" required maxlength="700"></textarea></label>
+    </fieldset>`).join('')}
+    <fieldset><legend>학생 정보</legend>
+      <label>반<input name="cls" required maxlength="16" autocomplete="off"></label>
+      <label>번호<input name="num" required maxlength="10" autocomplete="off" inputmode="numeric"></label>
+      <label>이름<input name="studentName" required maxlength="30" autocomplete="off"></label>
+    </fieldset>
+    <button class="btn" type="submit">답안 파일 다운로드</button>
+    <p role="status">다운로드한 JSON 답안 파일을 선생님이 안내한 곳에 제출하세요.</p>`;
+  host.append(form);
+  form.onsubmit=event=>{
+    event.preventDefault();
+    for(const input of form.querySelectorAll('input,textarea')){
+      if(!input.value.trim()){
+        input.value='';
+        input.reportValidity();
+        return;
+      }
+    }
+    const value=field=>form.elements.namedItem(field).value.trim();
+    const answers=records.map((r,i)=>`${i+1}단계 · 다음 동작은?\n첫 예상 · ${r.prediction}\n재생 결과 · ${r.observed}\n내 관찰 근거·수정 · ${value('note'+i)}`);
+    const answer={type:'practice-answer-v1',tool:'semicon',id,cls:value('cls'),num:value('num'),name:value('studentName'),task,answers};
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+    link.download=('반도체예측_'+setNumber+'세트_'+answer.cls+'_'+answer.num+'_'+answer.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    form.querySelector('[role=status]').textContent='다운로드를 요청했습니다. 내려받은 답안 파일을 선생님께 제출하세요.';
+  };
 }
 function runSim(){
   stopSim(); resetSim();
@@ -988,7 +1035,10 @@ function openRank(){
 
 $('btnHome').onclick=()=>{stopSim();goHome();};
 window.addEventListener('resize',()=>{ if($('tk1')){ [1,2,3].forEach(n=>{const t=$('tk'+n); if(t)setRod(n,t.dataset.ext==='1');}); } });
-goHome();
+const simQuery=new URLSearchParams(location.search);
+const simSet=CTL.findIndex(c=>String(c.n)===simQuery.get('set'));
+if(simQuery.get('assignment')==='prediction' && simSet>=0) openSim(simSet);
+else goHome();
 </script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>

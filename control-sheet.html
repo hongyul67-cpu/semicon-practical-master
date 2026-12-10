@@ -10,7 +10,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;margin:.6rem 0}td,t
 @page{size:A4 portrait;margin:14mm}
 @media print{body{background:white;color:black;font:10.8pt/1.4 "맑은 고딕",sans-serif}main{max-width:none;margin:0;padding:0}nav{display:none}tbody td{height:15mm}h2{margin:5mm 0 2mm}.line{height:8mm}th{background:white}}
 </style></head><body>
-<nav><a href="index.html">반도체설비보전 실기</a><label>제어 과제 <select id="sets"></select></label><button type="button" onclick="window.print()">현재 세트 인쇄</button></nav>
+<nav><a href="index.html">반도체설비보전 실기</a><label>제어 과제 <select id="sets"></select></label><a id="predictionTask" href="index.html?assignment=prediction&amp;set=1">이 세트 예측 과제 열기</a><button type="button" onclick="window.print()">현재 세트 인쇄</button></nav>
 <main><h1>제어 과제 <span id="num"></span>세트 · 예상과 관찰</h1>
 <p>반 ______　번호 ______　이름 ______________　실습일 __________</p>
 <p class="info"><b>스위치 1 테스트 동작</b>　<span id="pieces"></span></p>
@@ -30,6 +30,7 @@ for(const task of CTL) picker.add(new Option(task.n+'세트',task.n));
 function renderSheet(){
   const task=CTL.find(t=>t.n===Number(new URL(location.href).searchParams.get('set'))) || CTL[0];
   picker.value=task.n;
+  document.getElementById('predictionTask').href='index.html?assignment=prediction&set='+task.n;
   document.getElementById('num').textContent=task.n;
   document.title='제어 과제 '+task.n+'세트 · 예상과 관찰';
   document.getElementById('pieces').textContent=task.cyl+' / '+task.lamp;
