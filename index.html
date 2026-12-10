@@ -366,6 +366,7 @@ function goHome(){
     <button class="big" onclick="openCtl(0)"><b>⚙️ 제어 과제 12세트</b><i>배치도·회로도·선도·부가조건 전체</i></button>
     <a class="big" href="control-sheet.html" target="_blank" rel="noopener"><b>제어 과제 관찰 학습지</b><i>세트별 예상과 관찰 · A4 한 쪽</i></a>
     <button class="big" onclick="openSim(0)"><b>🕹️ 동작 시뮬레이터 · 예측 과제</b><i>첫 예상과 관찰을 비교하고 답안 파일 받기</i></button>
+    <a class="big" href="review.html"><b>12~13차시 · 실습 후 보전 기록</b><i>배치도에서 위치를 짚고 모형과 실습대의 관찰 비교하기</i></a>
     <button class="big" onclick="startOrder()"><b>🧩 동작 순서 맞추기</b><i>제어요소 순서를 세우는 게임</i></button>
     <button class="big" onclick="startFail()"><b>🚫 실격조건 O·X</b><i>떨어지는 조건만 골라내기</i></button>
   </div>
@@ -527,7 +528,7 @@ function renderCtl(){
   </div>
 
   <div class="card">
-    <div class="pill">배치도</div>
+    <div class="pill" id="layout">배치도</div>
     <div class="fig" style="margin-top:9px"><img src="img/ctl-${id}-layout.png" alt="배치도"></div>
     <div class="pill" style="margin-top:8px">공기압 회로도</div>
     <div class="fig" style="margin-top:9px"><img src="img/ctl-${id}-pneu.png" alt="공기압 회로도"></div>
@@ -548,6 +549,7 @@ function renderSim(explain){
   <div class="sub">스위치 1 — 테스트 동작을 눈으로 확인합니다</div>
   <div class="chips">${CTL.map((x,i)=>`<button class="chip ${i===sim.i?'on':''}" onclick="openSim(${i},${explain})">${x.n}</button>`).join('')}</div>
   <p><button class="btn ghost" id="simMode" onclick="openSim(${sim.i},${!explain})">${explain?'예상하고 한 단계씩 재생':'동작 설명 · 전체 재생'}</button></p>
+  <p><a class="btn ghost" target="_blank" rel="noopener" href="review.html?set=${c.n}#assignment">이 세트 실습 후 보전 기록</a></p>
   <p><a class="btn ghost" target="_blank" rel="noopener" href="control-sheet.html?set=${c.n}">${c.n}세트 관찰 학습지 열기</a></p>
   <div class="card">
     ${explain?`<div class="pill">동작 설명</div><p><b class="hi">${c.act}</b></p>`:
@@ -1038,6 +1040,10 @@ window.addEventListener('resize',()=>{ if($('tk1')){ [1,2,3].forEach(n=>{const t
 const simQuery=new URLSearchParams(location.search);
 const simSet=CTL.findIndex(c=>String(c.n)===simQuery.get('set'));
 if(simQuery.get('assignment')==='prediction' && simSet>=0) openSim(simSet);
+else if(simQuery.get('view')==='layout' && simSet>=0){
+  openCtl(simSet);
+  window.addEventListener('load',()=>$('layout').scrollIntoView(),{once:true});
+}
 else goHome();
 </script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
