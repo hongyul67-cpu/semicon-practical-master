@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>조립 도면의 기준면과 치수 · 반도체설비보전</title><style>:root{--accent:#17615a}:root{--ink:#172d36;--line:#b4c4c8}*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:1rem/1.65 "맑은 고딕",system-ui,sans-serif}main{max-width:54rem;margin:auto;padding:1rem}header,section{border:1px solid var(--line);border-radius:.8rem;background:white;padding:clamp(1rem,3vw,1.7rem);margin-bottom:1rem}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(1.6rem,4vw,2.4rem)}h2{font-size:1.4rem}h3{font-size:1.08rem}a{color:var(--accent)}nav,.controls,.student{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}nav a,button{font:inherit;font-weight:650;background:white;color:var(--accent);border:1px solid var(--accent);border-radius:.45rem;padding:.4rem .7rem;cursor:pointer}button[type=submit]{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:default}.slide,.source{background:#f0f5f5;padding:1rem;margin:.55rem 0 1rem;border-left:4px solid var(--accent)}.source p:last-child{margin-bottom:0}table{border-collapse:collapse;width:100%;margin:.3rem 0 .6rem}td,th{border:1px solid var(--line);padding:.18rem .4rem;text-align:left}caption{text-align:left;font-size:.88em}.student label{flex:1 1 6rem;min-width:0}label{display:block;font-weight:bold;margin:.6rem 0}label small{display:block;font-weight:normal}input,textarea{width:100%;max-width:100%;font:inherit;padding:.42rem;border:1px solid #80959a;border-radius:.35rem}textarea{display:block;min-height:4rem;resize:vertical}.paper{display:none}.sheet-list{padding-left:1.55rem}.sheet-list li{margin:.45rem 0}.course{font-weight:bold;color:var(--accent)}@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:white;font-size:9.5pt;line-height:1.3}main{padding:0}header,#slides,#assignment,button,.screen{display:none!important}#worksheet{border:0;margin:0;padding:0}.paper{display:block}.source{padding:2.5mm;margin:2mm 0 3mm;border:1px solid #8f9fa2}.source h3{font-size:10pt}h2{font-size:16pt}.sheet-list{margin:2mm 0}.sheet-list li{margin:1mm 0;break-inside:avoid}.sheet-list li:after{content:'';display:block;height:10mm;border-bottom:1px solid #819293}.source p{margin:1mm 0}td,th{padding:1mm}h3{margin:1mm 0}}
+#filled{display:none}@media print{body.filled-mode #worksheet{display:none}body.filled-mode #filled{display:block;border:0;padding:0}#filled dl{margin:0}#filled dt{font-weight:bold;color:var(--accent);border-bottom:1px solid #aaa;margin-top:2mm}#filled dd{margin:.8mm 0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}#filled p{margin-bottom:2mm}}#experiment .bench{border:1px solid var(--line);padding:.8rem;margin-top:.7rem;background:#f0f5f8}#experiment select{font:inherit;padding:.4rem}button[aria-pressed=true]{background:#174d73;color:white}#experiment output{display:block;font-weight:bold;margin:.5rem 0}#experiment input{max-width:10rem}.grid-cells td,.grid-cells th{text-align:center}.grid-cells td{min-width:2rem}.grid-cells caption{margin:.5rem 0}.worksheet-lines li:after{height:8mm}@media print{#experiment{display:none!important}.grid-cells td{height:7mm}.sheet-list li:after{height:7mm}}.trace-route{display:grid;gap:.4rem;background:#eff5f8;padding:.8rem;border-left:4px solid var(--accent)}.trace-route b{color:var(--accent)}.grid-cells .diff{font-weight:bold;color:#8d410e}.bench input{max-width:6rem!important}#experiment fieldset{min-width:0;margin:1rem 0;padding:1rem;border:1px solid var(--line)}#experiment legend{font-weight:bold}#experiment table{table-layout:fixed}#experiment td,#experiment th{overflow-wrap:anywhere}.small-note{font-size:.91rem}.sheet-list li:after{height:7mm}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.8rem}.plans figure{margin:0;min-width:0}.plans figcaption{font-weight:700}.plans svg{width:100%;height:auto;background:#fafcfc;border:1px solid #aabbba}.plans .part{fill:#dae4e3;stroke:#273f43;stroke-width:2}.plans .center{stroke:#50656a;stroke-dasharray:7 3 2 3;stroke-width:1.5}.plans .extension{stroke:#65777a;stroke-width:1.2}.plans .dim{stroke:#213e44;stroke-width:1.5}.plans text{fill:#13353c;font-size:16px;font-family:system-ui,sans-serif;text-anchor:middle}.plans .code{font-size:15px;font-weight:700}.target.selected text{fill:#9c3504}.target.selected .feature{stroke:#ad4c19;stroke-width:4}.plans .feature{stroke:#286458;stroke-width:2}.parts-controls{display:flex;flex-wrap:wrap;gap:.4rem}.parts-controls button[aria-pressed=true]{background:var(--accent);color:#fff}.measure{border-left:3px solid var(--accent);padding:.3rem .8rem;margin:.7rem 0}.measure .controls label{max-width:10rem;margin:.15rem 0}.measure select,.measure input{max-width:100%;font:inherit}.slide aside{background:white;border:1px solid #b4c4c8;padding:.45rem .65rem}.prompt{margin-top:.45rem}.diagram-note{font-size:.9rem}.sheet-list li:after{height:6mm}@media print{.plans{grid-template-columns:1fr 1fr;gap:3mm}.plans svg{max-height:45mm}.plans figcaption{font-size:9pt}.diagram-note{font-size:8pt}.sheet-list li:after{height:6mm}}#experiment .target{cursor:pointer}#experiment .target:hover text{text-decoration:underline}</style></head>
+
+
+
+
+<body><main><header><a href="index.html">반도체설비보전 실기 홈</a>　<a href="control-sheet.html?set=1">다음 제어 과제 관찰 학습지</a><p class="course">반도체설비보전 · 기존 7~8차시 · 학기 7~9주</p><h1>조립 도면에서 기준면과 치수 찾기</h1><p>교육용 위치결정 모형의 앞·뒤 보기를 대조하세요. 같은 면에 표시하고 치수 보조선을 찾아 짝의 판독을 검토합니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#experiment">조립도 표시</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header><section id="slides"><h2>설명 슬라이드</h2>
+<article class="slide"><h3>7차시 · 7주 | 부품을 먼저 구분하기</h3><p>조립 모형은 받침판 한 개와 높이가 다른 위치 핀 두 개로 이루어집니다. 긴 핀은 P, 짧은 핀은 Q입니다. 실선은 외형, 가는 일점쇄선은 핀의 중심을 나타냅니다.</p><aside>도면을 종이에 대고 재지 않고 적힌 치수를 사용합니다.</aside><p class="prompt"><b>짝에게 묻기</b>　핀의 바깥 모서리와 핀 중심선은 어떻게 구별할까요?</p></article>
+<article class="slide"><h3>7차시 · 7주 | 반대쪽에서 같은 면 찾기</h3><p>기준면 A는 받침판의 낮은 턱이 붙은 수직 끝면입니다. 뒤로 돌아보면 좌우가 바뀌지만 낮은 턱과 긴 핀은 같은 부품에 남습니다. 두 보기에서 같은 끝면에 표시해 보세요.</p><aside>같은 면이라는 근거는 화면의 왼쪽·오른쪽이 아니라 부품의 특징입니다.</aside><p class="prompt"><b>짝에게 묻기</b>　앞 보기에서 찾은 긴 핀과 낮은 턱은 뒤 보기에서 어떤 순서로 보이나요?</p></article>
+<article class="slide"><h3>8차시 · 8주 | 치수선의 두 끝 읽기</h3><p>치수 숫자 양쪽 화살표에서 보조선을 따라 위로 올라가세요. 하나는 끝면, 하나는 핀 중심일 수도 있고 둘 다 핀 중심일 수도 있습니다. 위치 이름과 수치를 따로 기록합니다.</p><aside>예시 형식　시작점 → 끝점 / 수치 / 단위</aside><p class="prompt"><b>짝에게 묻기</b>　같은 숫자가 적혀 있어도 보조선이 닿는 곳이 다르면 무엇을 재는지 같을까요?</p></article>
+<article class="slide"><h3>8차시 · 8주 | 기준면 치수와 인접 치수</h3><p>끝면부터 긴 핀의 중심까지 잰 값과 긴 핀·짧은 핀 사이에서 잰 값은 출발점이 다릅니다. 기준면에서 짧은 핀까지는 두 구간이 끊기지 않고 이어지는지 먼저 확인하세요.</p><aside>A에서 Q까지의 거리 + Q에서 반대 끝면까지의 거리 = 받침판의 전체 길이</aside><p class="prompt"><b>짝에게 묻기</b>　기준을 반대 끝면으로 바꾼다면 핀 Q가 실제로 움직이나요?</p></article>
+<article class="slide"><h3>8차시 · 9주 | 짝의 표시 수정하기</h3><p>짝은 “뒤 보기 왼쪽 끝이 기준면”이라고 했습니다. 화면 방향을 근거로 들었는지, 실제 턱의 위치를 근거로 들었는지 확인하세요. 20을 읽은 치수선의 양 끝도 함께 대조하세요.</p><aside>기록 순서　내 첫 표시 → 짝의 표시 → 채택 또는 수정한 표시와 이유</aside><p class="prompt"><b>짝에게 묻기</b>　두 사람이 같은 면을 골랐어도 치수 시작점이 다르다면 어느 보조선을 다시 보겠습니까?</p></article>
+<div class="controls"><button type="button" id="previous">이전 장</button><span id="position" aria-live="polite"></span><button type="button" id="next">다음 장</button></div></section>
+<section id="experiment"><h2>조립도 표시</h2><p>기준면 A는 턱이 있는 받침판의 수직 끝면입니다. P는 긴 핀, Q는 짧은 핀입니다. 도면의 길이 단위는 mm입니다.</p>
+<div class="plans"><figure><figcaption>앞 보기 · F 번호</figcaption><svg viewBox="0 0 480 190" role="img" aria-label="왼쪽부터 F1, 긴 핀 P의 중심 F2, 짧은 핀 Q의 중심 F3, F4. 턱은 F1 쪽이다. F1~F2 24, F2~F3 20, F1~F4 80 mm."><title>앞 보기. 왼쪽부터 F1, 긴 핀 P의 중심 F2, 짧은 핀 Q의 중심 F3, F4. 턱은 F1 쪽이다. F1~F2 24, F2~F3 20, F1~F4 80 mm.</title><path class="part" d="M40 82H65V72H440V101H40Z"/><rect class="part" x="151" y="34" width="18" height="38"/><rect class="part" x="250" y="48" width="20" height="24"/><text x="160" y="25">P</text><text x="260" y="38">Q</text><g class="target" data-feature="F1"><rect x="23" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="40" y1="88" x2="40" y2="102"/><text class="code" x="40" y="122">F1</text></g><g class="target" data-feature="F2"><rect x="143" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="160" y1="88" x2="160" y2="102"/><text class="code" x="160" y="122">F2</text></g><line class="center" x1="160" y1="42" x2="160" y2="103"/><g class="target" data-feature="F3"><rect x="243" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="260" y1="88" x2="260" y2="102"/><text class="code" x="260" y="122">F3</text></g><line class="center" x1="260" y1="42" x2="260" y2="103"/><g class="target" data-feature="F4"><rect x="423" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="440" y1="88" x2="440" y2="102"/><text class="code" x="440" y="122">F4</text></g><line class="extension" x1="40" y1="126" x2="40" y2="182"/><line class="extension" x1="160" y1="126" x2="160" y2="150"/><line class="extension" x1="260" y1="126" x2="260" y2="150"/><line class="extension" x1="440" y1="126" x2="440" y2="182"/><line class="dim" x1="40" y1="145" x2="160" y2="145"/><path d="M40 145l7 -2v4z M160 145l-7 -2v4z" fill="#213e44"/><text x="100" y="142">24</text><line class="dim" x1="160" y1="145" x2="260" y2="145"/><path d="M160 145l7 -2v4z M260 145l-7 -2v4z" fill="#213e44"/><text x="210" y="142">20</text><line class="dim" x1="40" y1="177" x2="440" y2="177"/><path d="M40 177l7 -2v4z M440 177l-7 -2v4z" fill="#213e44"/><text x="240" y="174">80</text></svg></figure><figure><figcaption>뒤 보기 · H 번호</figcaption><svg viewBox="0 0 480 190" role="img" aria-label="왼쪽부터 H1, 짧은 핀 Q의 중심 H2, 긴 핀 P의 중심 H3, H4. 턱은 H4 쪽이다."><title>뒤 보기. 왼쪽부터 H1, 짧은 핀 Q의 중심 H2, 긴 핀 P의 중심 H3, H4. 턱은 H4 쪽이다.</title><path class="part" d="M40 72H415V82H440V101H40Z"/><rect class="part" x="311" y="34" width="18" height="38"/><rect class="part" x="210" y="48" width="20" height="24"/><text x="320" y="25">P</text><text x="220" y="38">Q</text><g class="target" data-feature="H1"><rect x="23" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="40" y1="88" x2="40" y2="102"/><text class="code" x="40" y="122">H1</text></g><g class="target" data-feature="H2"><rect x="203" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="220" y1="88" x2="220" y2="102"/><text class="code" x="220" y="122">H2</text></g><line class="center" x1="220" y1="42" x2="220" y2="103"/><g class="target" data-feature="H3"><rect x="303" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="320" y1="88" x2="320" y2="102"/><text class="code" x="320" y="122">H3</text></g><line class="center" x1="320" y1="42" x2="320" y2="103"/><g class="target" data-feature="H4"><rect x="423" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="440" y1="88" x2="440" y2="102"/><text class="code" x="440" y="122">H4</text></g><text x="240" y="164">같은 조립 모형을 반대쪽에서 본 모습</text></svg></figure></div>
+<fieldset><legend>1 · 앞·뒤 보기에서 같은 면 표시하기</legend><p>각 보기에서 기준면이라고 판단한 번호를 하나씩 고르세요. 선택한 번호는 그림에도 표시됩니다.</p>
+<h3>앞 보기</h3><div class="parts-controls">
+<button type="button" aria-pressed="false" data-pick="F1">F1</button>
+<button type="button" aria-pressed="false" data-pick="F2">F2</button>
+<button type="button" aria-pressed="false" data-pick="F3">F3</button>
+<button type="button" aria-pressed="false" data-pick="F4">F4</button>
+</div>
+<h3>뒤 보기</h3><div class="parts-controls">
+<button type="button" aria-pressed="false" data-pick="H1">H1</button>
+<button type="button" aria-pressed="false" data-pick="H2">H2</button>
+<button type="button" aria-pressed="false" data-pick="H3">H3</button>
+<button type="button" aria-pressed="false" data-pick="H4">H4</button>
+</div>
+<button type="button" id="keep">내 첫 표시 기록</button><p id="kept" role="status"></p></fieldset>
+<fieldset><legend>2 · 치수선의 양 끝과 수치 읽기</legend>
+<div class="measure"><h3>기준면 A에서 긴 핀 P의 중심까지</h3><div class="controls"><label>시작점 <select id="start1"><option value="">선택</option><option>F1</option><option>F2</option><option>F3</option><option>F4</option></select></label><label>끝점 <select id="end1"><option value="">선택</option><option>F1</option><option>F2</option><option>F3</option><option>F4</option></select></label><label>수치 <input id="len1" type="number" step="any" min="0"></label><label>단위 <select id="unit1"><option value="">선택</option><option>mm</option><option>cm</option><option>m</option></select></label></div></div>
+<div class="measure"><h3>긴 핀 P에서 인접한 짧은 핀 Q의 중심까지</h3><div class="controls"><label>시작점 <select id="start2"><option value="">선택</option><option>F1</option><option>F2</option><option>F3</option><option>F4</option></select></label><label>끝점 <select id="end2"><option value="">선택</option><option>F1</option><option>F2</option><option>F3</option><option>F4</option></select></label><label>수치 <input id="len2" type="number" step="any" min="0"></label><label>단위 <select id="unit2"><option value="">선택</option><option>mm</option><option>cm</option><option>m</option></select></label></div></div>
+<label>기준면 A에서 Q 중심까지 (mm)<input type="number" id="fromA" step="any" min="0"></label><label>반대 끝면에서 Q 중심까지 (mm)<input type="number" id="fromB" step="any" min="0"></label>
+<button id="measure" type="button">판독값 기록</button><p id="measured" role="status"></p></fieldset>
+<fieldset><legend>3 · 짝의 표시와 비교하기</legend><p>모의 짝은 뒤 보기 H1을 기준면으로 골랐고 “20 mm는 앞 보기 기준면부터 Q까지”라고 적었습니다. 실제 짝과 활동할 때는 짝이 고른 뒤 보기 번호를 바꿀 수 있습니다.</p>
+<label>짝이 고른 뒤 보기 <select id="peer"><option>H1</option><option>H2</option><option>H3</option><option>H4</option></select></label>
+<p>첫 표시를 기록한 다음, 위 그림에서 두 번호를 다시 골라 유지하거나 수정하세요.</p><button id="finishmarks" type="button">비교 후 표시 기록</button><output id="finalmarks" aria-live="polite"></output></fieldset></section>
+<section id="worksheet"><p class="course">반도체설비보전 · 7~8차시</p><h2>조립 도면 판독 메모</h2><p class="paper">반 ______ 번호 ______ 이름 __________</p><p class="diagram-note">자체 모형 · 단위 mm. 턱이 있는 받침판 끝면이 기준면 A입니다. P는 긴 핀, Q는 짧은 핀입니다. 앞·뒤 보기에서 같은 면에 △, 내 첫 표시에 ○, 짝과 비교한 뒤 수정한 표시에 □를 그리세요.</p>
+<div class="plans"><figure><figcaption>앞 보기 · F 번호</figcaption><svg viewBox="0 0 480 190" role="img" aria-label="왼쪽부터 F1, 긴 핀 P의 중심 F2, 짧은 핀 Q의 중심 F3, F4. 턱은 F1 쪽이다. F1~F2 24, F2~F3 20, F1~F4 80 mm."><title>앞 보기. 왼쪽부터 F1, 긴 핀 P의 중심 F2, 짧은 핀 Q의 중심 F3, F4. 턱은 F1 쪽이다. F1~F2 24, F2~F3 20, F1~F4 80 mm.</title><path class="part" d="M40 82H65V72H440V101H40Z"/><rect class="part" x="151" y="34" width="18" height="38"/><rect class="part" x="250" y="48" width="20" height="24"/><text x="160" y="25">P</text><text x="260" y="38">Q</text><g class="target" data-feature="F1"><rect x="23" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="40" y1="88" x2="40" y2="102"/><text class="code" x="40" y="122">F1</text></g><g class="target" data-feature="F2"><rect x="143" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="160" y1="88" x2="160" y2="102"/><text class="code" x="160" y="122">F2</text></g><line class="center" x1="160" y1="42" x2="160" y2="103"/><g class="target" data-feature="F3"><rect x="243" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="260" y1="88" x2="260" y2="102"/><text class="code" x="260" y="122">F3</text></g><line class="center" x1="260" y1="42" x2="260" y2="103"/><g class="target" data-feature="F4"><rect x="423" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="440" y1="88" x2="440" y2="102"/><text class="code" x="440" y="122">F4</text></g><line class="extension" x1="40" y1="126" x2="40" y2="182"/><line class="extension" x1="160" y1="126" x2="160" y2="150"/><line class="extension" x1="260" y1="126" x2="260" y2="150"/><line class="extension" x1="440" y1="126" x2="440" y2="182"/><line class="dim" x1="40" y1="145" x2="160" y2="145"/><path d="M40 145l7 -2v4z M160 145l-7 -2v4z" fill="#213e44"/><text x="100" y="142">24</text><line class="dim" x1="160" y1="145" x2="260" y2="145"/><path d="M160 145l7 -2v4z M260 145l-7 -2v4z" fill="#213e44"/><text x="210" y="142">20</text><line class="dim" x1="40" y1="177" x2="440" y2="177"/><path d="M40 177l7 -2v4z M440 177l-7 -2v4z" fill="#213e44"/><text x="240" y="174">80</text></svg></figure><figure><figcaption>뒤 보기 · H 번호</figcaption><svg viewBox="0 0 480 190" role="img" aria-label="왼쪽부터 H1, 짧은 핀 Q의 중심 H2, 긴 핀 P의 중심 H3, H4. 턱은 H4 쪽이다."><title>뒤 보기. 왼쪽부터 H1, 짧은 핀 Q의 중심 H2, 긴 핀 P의 중심 H3, H4. 턱은 H4 쪽이다.</title><path class="part" d="M40 72H415V82H440V101H40Z"/><rect class="part" x="311" y="34" width="18" height="38"/><rect class="part" x="210" y="48" width="20" height="24"/><text x="320" y="25">P</text><text x="220" y="38">Q</text><g class="target" data-feature="H1"><rect x="23" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="40" y1="88" x2="40" y2="102"/><text class="code" x="40" y="122">H1</text></g><g class="target" data-feature="H2"><rect x="203" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="220" y1="88" x2="220" y2="102"/><text class="code" x="220" y="122">H2</text></g><line class="center" x1="220" y1="42" x2="220" y2="103"/><g class="target" data-feature="H3"><rect x="303" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="320" y1="88" x2="320" y2="102"/><text class="code" x="320" y="122">H3</text></g><line class="center" x1="320" y1="42" x2="320" y2="103"/><g class="target" data-feature="H4"><rect x="423" y="86" width="34" height="40" fill="transparent"/><line class="feature" x1="440" y1="88" x2="440" y2="102"/><text class="code" x="440" y="122">H4</text></g><text x="240" y="164">같은 조립 모형을 반대쪽에서 본 모습</text></svg></figure></div>
+<table><caption>치수 보조선을 따라 기록하기</caption><thead><tr><th>구간</th><th>시작 번호</th><th>끝 번호</th><th>수치·단위</th></tr></thead><tbody><tr><th>A → P 중심</th><td></td><td></td><td></td></tr><tr><th>P 중심 → Q 중심</th><td></td><td></td><td></td></tr></tbody></table><p>A → Q 중심 ______ mm　반대 끝면 → Q 중심 ______ mm　전체로 검산 ______ mm</p>
+<p>모의 짝은 H1을 기준면으로 표시하고 20 mm를 A → Q로 읽었습니다. 실제 짝과 할 때는 짝의 표시 ______ 를 대신 기록하세요.</p><ol class="sheet-list">
+<li><b>부품과 두 보기의 대응</b>　받침판과 핀 P·Q의 특징을 구별하고, 앞·뒤 보기에서 같은 기준면을 찾은 단서를 적으세요.</li>
+<li><b>치수의 기준과 단위</b>　두 치수선의 시작과 끝이 어떻게 다른지 쓰세요. 기준면을 바꿨을 때 Q까지의 값이 달라지는 이유를 설명하세요.</li>
+<li><b>짝과 비교한 수정 근거</b>　짝과 같거나 달랐던 표시를 적으세요. 20의 보조선 양 끝을 따라간 결과로 무엇을 유지하거나 고쳤나요?</li>
+</ol><button type="button" id="print">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제</h2><p>조립도 표시에서 첫 선택·치수 판독·짝 비교를 기록한 뒤, 표시를 선택한 이유를 덧붙여 답안 파일로 내려받으세요.</p><form id="answer-form" data-tool="datumread" data-task="반도체설비보전 7~8차시 · 조립 도면 판독 메모"><div class="student"><label>반<input required name="cls" maxlength="40"></label><label>번호<input required name="num" maxlength="40"></label><label>이름<input required name="student" maxlength="40"></label></div>
+<label for="faces">부품과 두 보기의 대응<small>받침판과 핀 P·Q의 특징을 구별하고, 앞·뒤 보기에서 같은 기준면을 찾은 단서를 적으세요.</small></label><textarea id="faces" name="faces" data-label="부품과 두 보기의 대응" maxlength="220" required></textarea>
+<label for="dimensions">치수의 기준과 단위<small>두 치수선의 시작과 끝이 어떻게 다른지 쓰세요. 기준면을 바꿨을 때 Q까지의 값이 달라지는 이유를 설명하세요.</small></label><textarea id="dimensions" name="dimensions" data-label="치수의 기준과 단위" maxlength="220" required></textarea>
+<label for="change">짝과 비교한 수정 근거<small>짝과 같거나 달랐던 표시를 적으세요. 20의 보조선 양 끝을 따라간 결과로 무엇을 유지하거나 고쳤나요?</small></label><textarea id="change" name="change" data-label="짝과 비교한 수정 근거" maxlength="220" required></textarea>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>조립 도면 판독 메모 · 작성본</h2><p></p><dl></dl></section></main><script>
+
+
+
+
+const slides=Array.from(document.querySelectorAll('.slide'));
+let current=0;
+function show(index){
+  current=index;
+  slides.forEach((slide,i)=>slide.hidden=i!==current);
+  document.getElementById('previous').disabled=current===0;
+  document.getElementById('next').disabled=current===slides.length-1;
+  document.getElementById('position').textContent=(current+1)+' / '+slides.length;
+}
+document.getElementById('previous').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+show(0);
+
+
+const el=id=>document.getElementById(id);
+const chosen={F:'',H:''};let first='',lengths=null,final='';
+function clearFinal(){final='';el('finalmarks').textContent=''}
+for(const button of document.querySelectorAll('[data-pick]')){
+  button.onclick=()=>{
+    const code=button.dataset.pick,view=code[0];chosen[view]=code;clearFinal();
+    for(const item of document.querySelectorAll('[data-pick^="'+view+'"]'))item.setAttribute('aria-pressed',String(item===button));
+    for(const item of el('experiment').querySelectorAll('[data-feature^="'+view+'"]'))item.classList.toggle('selected',item.dataset.feature===code);
+  };
+}
+for(const mark of el('experiment').querySelectorAll('[data-feature]')){
+  mark.addEventListener('click',()=>document.querySelector('[data-pick="'+mark.dataset.feature+'"]').click());
+}
+el('keep').onclick=()=>{
+  if(!chosen.F||!chosen.H){el('kept').textContent='앞 보기와 뒤 보기 번호를 각각 고르세요.';return}
+  first=chosen.F+' / '+chosen.H;el('kept').textContent='내 첫 표시 '+first;el('keep').disabled=true;
+};
+const measureIds=['start1','end1','len1','unit1','start2','end2','len2','unit2','fromA','fromB'];
+for(const id of measureIds)el(id).oninput=()=>{lengths=null;el('measured').textContent='바꾼 판독값을 다시 기록하세요.'};
+el('measure').onclick=()=>{
+  const missing=measureIds.find(id=>!el(id).value || !el(id).checkValidity());
+  if(missing){el('measured').textContent='두 구간의 시작·끝·수치·단위와 Q까지의 두 거리를 입력하세요.';el(missing).focus();return}
+  const v=id=>el(id).value;
+  lengths=[...['1','2'].map(i=>v('start'+i)+' → '+v('end'+i)+' / '+v('len'+i)+' '+v('unit'+i)),
+    'A → Q '+v('fromA')+' mm / 반대 끝면 → Q '+v('fromB')+' mm'];
+  el('measured').textContent=lengths.join('　·　');
+};
+el('peer').oninput=clearFinal;
+el('finishmarks').onclick=()=>{
+  if(!first){el('finalmarks').textContent='먼저 두 보기에서 내 첫 표시를 기록하세요.';return}
+  final='짝의 뒤 보기 '+el('peer').value+' / 최종 '+chosen.F+' / '+chosen.H;
+  el('finalmarks').textContent=final;
+};
+function observationAnswers(){return [['첫 기준면 표시',first],['기준면에서 잰 치수',lengths[0]],['인접 치수',lengths[1]],['기준을 바꾼 Q 거리',lengths[2]],['짝 비교 후 표시',final]]}
+function ready(){let msg=!first?'앞·뒤 보기의 첫 표시':!lengths?'두 치수의 판독값':!final?'짝 비교 후 표시':'';
+  if(msg)status.textContent=msg+'를 먼저 기록하세요.';return !msg;
+}
+
+const filled=document.getElementById('filled');
+document.getElementById('print').onclick=()=>{document.body.classList.remove('filled-mode');window.print()};
+document.getElementById('printFilled').onclick=()=>{
+  const form=document.getElementById('answer-form');
+  if(!form.reportValidity() || !ready())return;
+  filled.querySelector('p').textContent=['cls','num','student'].map(name=>form.elements.namedItem(name).value.trim()).join(' · ');
+  const list=filled.querySelector('dl');list.replaceChildren();
+  for(const [name,values] of observationAnswers()){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=values;list.append(dt,dd)}
+  for(const input of form.querySelectorAll('textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+    const label=document.createElement('dt'), answer=document.createElement('dd');
+    label.textContent=input.dataset.label;answer.textContent=input.value.trim();list.append(label,answer);
+  }
+  document.body.classList.add('filled-mode');window.print();
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('filled-mode'));
+const form=document.getElementById('answer-form');
+const status=document.getElementById('status');
+form.oninput=e=>{e.target.setCustomValidity('');status.textContent=''};
+let previousContent='', id='';
+form.onsubmit=e=>{
+  e.preventDefault();
+  for(const input of form.querySelectorAll('input,textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+  }
+  if(!ready())return;
+  const value=key=>form.elements.namedItem(key).value.trim();
+  const answer={type:'practice-answer-v1',tool:form.dataset.tool,cls:value('cls'),num:value('num'),name:value('student'),task:form.dataset.task,
+    answers:[...observationAnswers().map(row=>row.join(' · ')),...Array.from(form.querySelectorAll('textarea'),input=>input.dataset.label+' · '+input.value.trim())]};
+  const content=JSON.stringify(answer);
+  if(content!==previousContent){id=crypto.randomUUID();previousContent=content}
+  answer.id=id;
+  const href=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=href;link.download=[answer.tool,answer.cls,answer.num,answer.name].join('_').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_')+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),2000);
+  status.textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+};
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
