@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12주 유인물 · 두 세트 조건 비교표 · 반도체설비보전</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd-q p{margin:.6mm 0}.hd-q table{margin:.8mm 0}.hd-ex ol{margin:.5mm 0 .5mm 5mm;padding:0}td.hd-blank{height:11mm}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../index.html?assignment=prediction&set=11">12주 수업 화면 · 11세트 예측</a><a href="https://hongyul67-cpu.github.io/links-master/semester/semiconductor.html#w12">17주 작업표</a><a href="../index.html?view=layout&set=11">11세트 배치도</a><a href="../control-sheet.html?set=11">11세트 관찰 학습지</a><a href="m4-plus.html">보충지</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">반도체설비보전 · 12주(23~24차시) · 유인물 · 모듈 4 「제어 세트의 다음 동작 예측하기」</p><h1>두 세트 조건 비교표</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 「🕹️ 동작 시뮬레이터」 11세트 → 「예상하고 한 단계씩 재생」 · 「11세트 관찰 학습지」<br><b>지난주에서 받는 값</b> 11주 5세트 재생 — 3·4단계 「램프 없음」(「전진 중」 조건). 오늘 11세트와 맞댐</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 세트 조건(실기 마스터 제어 과제와 같은 조건)</p><table><thead><tr><th>세트</th><th>움직임(숫자 = 실린더 번호, 스위치 1)</th><th>램프 조건</th></tr></thead><tbody><tr><th>3세트</th><td>1 전·후진 → 2 전·후진</td><td>1 동작 중 황색, 2 동작 중 적색</td></tr><tr><th>4세트</th><td>1 전·후진 → 3 전·후진</td><td>1 동작 중 적색, 3 동작 중 녹색</td></tr><tr><th>5세트</th><td>1 전진 → 3 전진 → 1 후진 → 3 후진</td><td>1 전진 중 적색, 3 전진 중 녹색</td></tr><tr><th>11세트</th><td>1 전진 → 2 전진 → 1 후진 → 2 후진</td><td>1 전진 중 적색, 1 후진 중 황색</td></tr><tr><th>8세트</th><td>1·3 동시 전진 → 3 후진 → 1 후진</td><td>1 전진 중 녹색, 3 후진 중 적색</td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>램프 조건 낱말이 뜻하는 때를 이으세요 — ㄱ 전진할 때만 · ㄴ 후진할 때만 · ㄷ 전진·후진 모두 <em class="hd-kind">짝짓기</em></h2><table><tbody><tr><th>낱말</th><td class="c">동작 중</td><td class="c">전진 중</td><td class="c">후진 중</td></tr><tr><th>기호</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">2</span>5세트와 11세트의 움직임 조건에서 서로 다른 낱말에 밑줄을 그으세요(받는 자료 표에 직접). <em class="hd-kind">표시</em></h2></section>
+<section class="hd-q"><h2><span class="hd-n">3</span>단계 수를 쓰세요: 5세트 (　　) · 11세트 (　　) · 3세트 (　　) · 4세트 (　　) <em class="hd-kind">빈칸</em></h2></section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — 3세트와 4세트 비교 <em class="hd-kind">풀이를 다 보여 줌</em></h2><table><thead><tr><th>항목</th><th>앞 세트</th><th>뒤 세트</th><th>달라진 점</th><th>새 출력(어느 단계·무엇)</th></tr></thead><tbody><tr><td class="c">움직임</td><td>1 전·후진 → 2 전·후진</td><td>1 전·후진 → 3 전·후진</td><td>둘째 실린더 2 → 3</td><td>3·4단계에 움직이는 실린더 3</td></tr><tr><td class="c">램프</td><td>1 동작 중 황 · 2 동작 중 적</td><td>1 동작 중 적 · 3 동작 중 녹</td><td>색이 바뀜, 「동작 중」은 같음</td><td>1·2단계 적색, 3·4단계 녹색</td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>예제처럼 5세트와 11세트의 움직임 한 줄을 채우세요. <em class="hd-kind">따라 풀기</em></h2><table><thead><tr><th>항목</th><th>앞 세트</th><th>뒤 세트</th><th>달라진 점</th><th>새 출력(어느 단계·무엇)</th></tr></thead><tbody><tr><td class="c">움직임</td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>같은 방법으로 두 세트의 램프 한 줄을 채우세요(칸 순서는 5번과 같음). <em class="hd-kind">따라 풀기</em></h2><table><tbody><tr><td class="c">램프</td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>8세트 1·2단계에 켜질 램프를 5세트와 달라진 조건 낱말로 예상하고, 재생 결과는 따로 쓰세요. <em class="hd-kind">혼자 풀기</em></h2><div class="hd-lines"><i></i><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2><p>(　　) 움직임 순서가 같으면 램프도 같은 단계에서 켜진다.　(　　) 11세트 3단계에는 황색이 켜진다.</p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 7번 → 13주 「반도체 제어 동작 예측」의 「내가 관찰한 근거 또는 수정한 생각」 연습 · <b>다음 주(13주)</b> 어긋난 예상 다시 찾기와 새 세트 예측(모듈 4 제출)</p></footer>
+</article>
+</body></html>
