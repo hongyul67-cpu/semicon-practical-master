@@ -47,10 +47,10 @@ textarea{min-height:4.8em}.row>label{flex:1 1 100px}.slide{min-height:135px}fiel
 <script src="silgi.js"></script><script>
 const $=id=>document.getElementById(id);
 const slides=[
- ['비교할 한 단계를 고릅니다','12차시 · 스위치 1의 제어 세트와 단계를 정하고 배치도를 여세요. 같은 번호의 실린더라도 끝 위치와 움직이는 중간 위치에서 얻는 정보는 다릅니다.','짝에게 배치도에서 어느 부품의 어디를 볼지 짚어 주세요.'],
- ['모형에서 관찰한 사실을 적습니다','선택한 세트의 예측 과제에서 한 단계씩 재생합니다. 움직인 실린더 번호와 방향을 확인하고, 판단에 쓴 장면을 한 문장으로 기록합니다.','어느 위치에서 어느 위치로 바뀌었나요?'],
- ['실습대 기록에는 출처를 붙입니다','13차시 · 실습대 관찰 메모에는 위치와 순서를 씁니다. 수업에 장비가 없으면 1세트 1단계 가상 관찰 카드를 선택해 카드에서 읽은 사실을 옮깁니다.','직접 본 사실과 카드에서 읽은 사실을 어떻게 구별해 전달할까요?'],
- ['다시 확인할 근거를 정합니다','예를 들어 두 사진에 끝 위치만 보인다면 도착 순서를 판단할 관찰 자료가 더 필요합니다. 비교할 수 있었던 점과 다음에 남길 기록을 나누어 적으세요.','지금 자료로 알 수 있는 것은 무엇이고, 무엇을 더 기록해야 할까요?']
+ ['14주 · 비교할 한 단계를 고릅니다','12차시 · 스위치 1의 제어 세트와 단계를 정하고 배치도를 여세요. 같은 번호의 실린더라도 끝 위치와 움직이는 중간 위치에서 얻는 정보는 다릅니다.','짝에게 배치도에서 어느 부품의 어디를 볼지 짚어 주세요.'],
+ ['15주 · 모형에서 관찰한 사실을 적습니다','선택한 세트의 예측 과제에서 한 단계씩 재생합니다. 움직인 실린더 번호와 방향을 확인하고, 판단에 쓴 장면을 한 문장으로 기록합니다.','어느 위치에서 어느 위치로 바뀌었나요?'],
+ ['16주 · 실습대 기록에는 출처를 붙입니다','13차시 · 실습대 관찰 메모에는 위치와 순서를 씁니다. 수업에 장비가 없으면 1세트 1단계 가상 관찰 카드를 선택해 카드에서 읽은 사실을 옮깁니다.','직접 본 사실과 카드에서 읽은 사실을 어떻게 구별해 전달할까요?'],
+ ['17주 · 다시 확인할 근거를 정합니다','예를 들어 두 사진에 끝 위치만 보인다면 도착 순서를 판단할 관찰 자료가 더 필요합니다. 비교할 수 있었던 점과 다음에 남길 기록을 나누어 적으세요.','지금 자료로 알 수 있는 것은 무엇이고, 무엇을 더 기록해야 할까요?']
 ];
 let slide=0;
 function showSlide(){const [title,body,prompt]=slides[slide];$('count').textContent=(slide+1)+' / '+slides.length;$('title').textContent=title;$('body').textContent=body;$('prompt').textContent=prompt;$('prev').disabled=slide===0;$('next').disabled=slide===slides.length-1;}
@@ -94,6 +94,6 @@ form.onsubmit=event=>{
   $('status').textContent='답안 파일을 만들었습니다. 내려받은 파일을 선생님이 안내한 곳에 제출하세요.';
 };
 </script>
-<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+<script src="semi-weeks.js"></script><script src="semi-weeks-view.js"></script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
 <script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body>
 </html>
