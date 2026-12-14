@@ -630,6 +630,35 @@ var UNITS = (function(){
   return order;
 })();
 
+var reviewQuestions = [
+  '기본 동작이 맞는지 먼저 확인할 과제와 그 뒤에 확인할 조건은 무엇인가요?',
+  '도면 어느 두 길이를 먼저 더하면 필요한 재료 길이를 예상할 수 있을까요?',
+  '굽힘 구간의 시작과 끝을 도면에서 각각 어디에 표시할까요?',
+  '그림에서 가조립과 최종 조립을 구분해 주는 표기는 무엇인가요?',
+  '조립 그림에서 누설 여부를 확인해야 하는 연결부를 짚어 볼까요?',
+  '처음 값과 나중 값 중 어느 두 기록을 비교해야 압력 변화를 알 수 있나요?',
+  '정리 뒤 검사할 배선의 돌출 부분과 주변 이물질은 어디에 표시할까요?',
+  '회로도에서 공기의 공급 쪽과 실린더 쪽을 각각 어떻게 찾을까요?',
+  '센서 번호가 같은 입력 단자에 이어지는지 어느 표기끼리 비교할까요?',
+  '요청을 나타내는 스위치와 동작 상태를 나타내는 램프를 어디서 구분하나요?',
+  '요구 조건 중 움직임에 해당하는 줄과 표시등에 해당하는 줄은 어느 것인가요?',
+  '단계가 바뀌는 순간을 나타내는 입력 조건을 그림 어디에서 찾을까요?',
+  '시운전 기록에서 시작 전 확인 항목과 동작 뒤 관찰 항목을 나눠 볼까요?',
+  '그림의 제출 항목 가운데 마지막 확인 때 다시 볼 항목을 하나 골라 볼까요?',
+  '채점 표에서 기본 동작과 추가 조건을 각각 어느 줄에서 읽을까요?',
+  '남은 시간에 다시 확인할 항목을 하나 고른다면 어떤 기록을 근거로 삼을까요?',
+  '실습장 그림에서 서로 확인할 정리 상태를 두 곳 짚어 볼까요?'
+];
+var nextQuestion = 0;
+LESSON.forEach(function(slide, i){
+  if(!slide.ask) slide.ask = reviewQuestions[nextQuestion++];
+  slide.materialId = 'semiconductor-practical-' + (i + 1);
+  var file = slide.u.includes('조립') ? 'datum-read' : slide.u.includes('제어') ? 'control-weeks' : 'review';
+  slide.materials = [
+    {label:slide.u + ' · 모듈 원래 순서',url:file + '.html?module-order=1#slides'},
+    {label:'필기·실기 전체 장 순서와 활동지',url:'https://hongyul67-cpu.github.io/semicon-maintenance-master/slide-order.html'}
+  ];
+});
 window.LESSON = LESSON;
 window.UNITS  = UNITS;
 

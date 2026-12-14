@@ -376,6 +376,7 @@ function goHome(){
     <b>✅ 실기 점검 20문항</b><i>조립·제어 전 범위 · 100점 환산 · 결과 제출 가능</i>
     ${best.cbt?`<i style="color:var(--gold)">최고 ${best.cbt}점</i>`:''}</button>
 
+  <a href="https://hongyul67-cpu.github.io/semicon-maintenance-master/slide-order.html">필기·실기 전체 장 순서와 활동지</a>
   <button class="big" onclick="openBoardHome()" style="border-color:var(--si)">
     <b>📽️ 수업 슬라이드 열기</b><i>선생님용 — 요점 → 발문 → 퀴즈 → 정답을 하나씩 열며 교실 앞에서 끌고 가는 화면</i></button>
 
@@ -941,34 +942,15 @@ function gameResult(title, ok, tot, wrong, retry, score){
    배우기·게임(학생용)은 그대로 두고, 같은 내용을 교실 앞 화면용으로 한 벌 더 연다. */
 /* 수업 슬라이드 정답 유출 막기(12-09) — 그림(svg)·캡션 글자에 그 장 빈칸({{답}})이 있으면 빈칸을 다 열 때까지 흐림으로 감싼다.
    띄어쓰기·기호는 빼고 견준다. 발문·퀴즈·해설이 답을 말하면 퀴즈는 문제·보기·해설을 한꺼번에 흐린다. 한 장에 한 번만 감싼다(_gv). */
-function giVeil(list){
-  var norm = function(x){ return String(x).replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/[\s·,()\[\]~\-–—→\/:.「」]+/g,''); };
-  var leak = function(txt, pts){
-    var T = norm(txt), re = /\{\{([^}]+)\}\}/g, m, all = (pts||[]).join(' ');
-    while((m = re.exec(all))){ var A = norm(m[1]); if(A && T.indexOf(A) >= 0) return true; }
-    return false;
-  };
-  var QLOCK = function(w){ return '<span class="gi-qlock">🔒 빈칸을 다 열면 '+w+'가 보여요</span>'; };
-  var VW = function(x){ return '<span class="gi-veil">'+x+'</span>'; };
-  (list||[]).forEach(function(s){
-    if(!s || s._gv) return; s._gv = 1;
-    var lk = function(t){ return t != null && t !== '' && leak(t, s.pts); };
-    if(s.cap && lk(s.cap)) s.cap = VW(s.cap);
-    if(s.svg && lk(s.svg)) s.svg = '<div class="gi-vw"><div class="gi-veil">' + s.svg + '</div></div>';
-    if(lk(s.ask)) s.ask = QLOCK('발문') + VW(s.ask);
-    if(s.ansq && (lk(s.ansq) || (s.anso||[]).some(lk) || lk(s.anse))){
-      s.ansq = QLOCK('퀴즈') + VW(s.ansq);
-      s.anso = (s.anso||[]).map(VW);
-      if(s.anse) s.anse = VW(s.anse);
-    } else if(!s.ansq && lk(s.anse)) s.anse = VW(s.anse);
-  });
-  return list;
-}
+window.addEventListener('DOMContentLoaded',function(){
+  const query=new URLSearchParams(location.search);
+  if(query.has('bp-slide') || query.has('bp-sheet') || query.has('bp-order')) openBoardHome();
+});
 function openBoardHome(){
   if(!window.BoardPro || !(window.LESSON||[]).length){
     alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
   }
-  const ALL=giVeil(window.LESSON), UN=window.UNITS||[];
+  const ALL=window.LESSON, UN=window.UNITS||[];
   const menu=UN.map(U=>({
     icon:'🔧', title:U.name,
     desc:'슬라이드 '+U.idx.length+'장 · '+ALL[U.idx[0]].t,

@@ -25,6 +25,7 @@
     + '#practice .row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}#practice button{padding:.4rem .7rem}#practice button.ok{background:#1d6b3a;color:#fff;border-color:#1d6b3a;opacity:1}#practice button.no{background:#a33;color:#fff;border-color:#a33;opacity:1}'
     + '.wk-sheets{margin:.4rem 0}@media (max-width:820px){.wk-demo .hd-two{grid-template-columns:1fr!important}.wk-demo figure{width:auto!important}}'
     + '@media print{#practice,.wk-links,.wk-demo,.wk-sheets{display:none!important}}';
+  css.textContent += '@media print{body.slide-activity-page > main#slide-activity-record{display:block!important}body.slide-activity-page #slide-activity-record .elsl,body.slide-activity-page #slide-activity-record figure,body.slide-activity-page #slide-activity-record .hd-ref{display:block!important}body.slide-activity-page #slide-activity-record table{width:100%;break-inside:avoid}body.slide-activity-page #slide-activity-record .hd-two{display:block!important}}';
   document.head.append(css);
 
   /* 주가 시작하는 장 머리글에 「N주 · 」(고정된 장만. 그려 넣는 장은 수업 파일의 장 제목에 이미 있다) */
@@ -79,7 +80,7 @@
   let shown = 0;
   function setWeek(w) {
     if (w === shown) return; shown = w;
-    strip.innerHTML = `<a href="${HB}w${pad(w)}.html">${w}주 유인물</a><a href="#practice-w${w}">${w}주 확인 연습</a><a href="${HB}m${m}-plus.html">보충지 ${m}</a><a href="${taskOf(w)}">파일 과제</a>`;
+    strip.innerHTML = `<a href="${HB}w${pad(w)}.html">${w}주 유인물</a><a href="#practice-w${w}">${w}주 확인 연습</a><a href="${HB}m${m}-plus.html">보충지 ${m}</a><a href="${taskOf(w)}">파일 과제</a><a href="${overall}">필기·실기 전체 장 순서</a>`;
     const d = W.demo[w];
     demo.innerHTML = '';
     if (d) {
@@ -98,22 +99,54 @@
     const mm = pos && pos.textContent.match(/(\d+)\s*\/\s*\d+/);
     return mm ? +mm[1] - 1 : -1;
   }
+  const params=new URLSearchParams(location.search);
+  const counter=box.querySelector('#position,#count');
+  const slideCount=arts.length || Number((counter?.textContent || '').split('/')[1]);
+  const overall='https://hongyul67-cpu.github.io/semicon-maintenance-master/slide-order.html';
+  function weekOf(i){
+    return weeks.filter(w => (W.start[w] || 1) - 1 <= i).at(-1) || a;
+  }
+  function address(i, pane){
+    const url = new URL(location.pathname, location.href);
+    url.searchParams.set('slide',i+1);
+    if(pane) url.searchParams.set('activity',pane);
+    url.hash='slides'; return url.href;
+  }
+  let displayed = -1;
+  function activity(i){
+    if(!window.SlideActivity || displayed===i || !box.isConnected) return;
+    const visible=arts.length?arts[i]:box.querySelector('.slide');
+    const ask=visible.querySelector('.prompt,#ask,#prompt') || visible.querySelector(':scope > p:last-of-type');
+    if(!ask) return;
+    displayed=i;
+    const prev=box.querySelector('.slide-activity-nav');if(prev) prev.remove();
+    const nodes=[...visible.querySelectorAll(':scope > p:not(#count),:scope > aside,:scope > figure'),...demo.children];
+    const week=weekOf(i);
+    window.SlideActivity.mount({
+      key:'semiconductor/'+file+'/'+(i+1), title:visible.querySelector('h3').textContent, current:true,
+      url:address(i),source:nodes,
+      questions:[ask.textContent,'짝과 대조한 단면·그림·기록에서 같은 위치, 기호 또는 값을 한 가지 적고 그 근거를 설명하세요.'],
+      items:[{label:'필기·실기 전체 장 순서',url:overall},
+             {label:week+'주 짝 응용 과제',url:HB+'class-w'+pad(week)+'.html#practice'},
+             {label:'해당 모듈 보충 유인물',url:HB+'m'+m+'-plus.html'}],
+      anchor:visible,where:'afterend'
+    });
+  }
+  const core=document.createElement('script');
+  core.src=['','localhost','127.0.0.1'].includes(location.hostname)?'../links/slide-activity.js':'https://hongyul67-cpu.github.io/links/slide-activity.js';
+  core.onload=sync;document.head.append(core);
   function sync() {
     const i = index();
     if (i < 0) return;
-    let w = a;
-    for (const x of weeks) if ((W.start[x] || 1) - 1 <= i) w = x;
-    setWeek(w);
+    setWeek(weekOf(i));
+    activity(i);
   }
   new MutationObserver(sync).observe(box, {attributes: true, childList: true, characterData: true, subtree: true});
-  const qw = parseInt(new URLSearchParams(location.search).get('w'), 10);
-  if (qw >= a && qw <= b) {
-    setWeek(qw);
-    /* 이동 띠가 장을 넘기지 못한 화면(띠 목록에 없는 수업 등)은 「다음 장」 단추를 눌러 그 주 첫 장까지 */
-    setTimeout(() => {
-      const target = (W.start[qw] || 1) - 1, next = document.getElementById('next');
-      for (let g = 0; g < 30 && next && !next.disabled && index() >= 0 && index() < target; g++) next.click();
-      sync();
-    }, 700);
-  } else sync();
+  const requestedWeek=Number(params.get('w'));
+  const requestedSlide=Number(params.get('slide'));
+  const target=Number.isInteger(requestedSlide) && requestedSlide>=1 && requestedSlide<=slideCount ? requestedSlide-1 :
+    (requestedWeek>=a && requestedWeek<=b ? (W.start[requestedWeek] || 1)-1 : 0);
+  const next=document.getElementById('next');
+  for(let i=index(); i<target && next && !next.disabled; i++) next.click();
+  sync();
 })();
