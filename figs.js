@@ -95,13 +95,13 @@ var FIGS = (function () {
 
   /* ═══════════ 조립작업 ═══════════ */
   leaktest: { cards: ['a:무엇을 시키는가', 'a:누설검사와 실격'],
-    cap: '누설검사 — 질소를 0.5 MPa 넣고 초기 값을 확인받은 뒤 5분 뒤 다시 확인받는다. 바늘이 내려가면 누설 = 실격',
+    cap: '감독위원 확인 기록 예시 · 질소 0.5 MPa와 5분 뒤 측정값을 비교한다. 압력 저하는 즉시 알린다.',
     draw: function () {
       var s = '';
       s += gauge(80, 92, 50, 0.5, C.blue) + t(80, 160, '처음', { a: 'm', b: 1 }) + t(80, 180, '0.5 MPa 확인', { a: 'm', size: 13, c: C.sub, ans: 1 });
       s += arrow(140, 92, 196, 92, { w: 2, head: 10 }) + t(168, 74, '5분', { a: 'm', b: 1, c: C.blue });
-      s += gauge(256, 92, 50, 0.5, C.green) + t(256, 160, '그대로 ○', { a: 'm', b: 1, c: C.green }) + t(256, 180, '새지 않음', { a: 'm', size: 13, c: C.sub });
-      s += gauge(410, 92, 50, 0.3, C.red) + t(410, 160, '떨어짐 ✕', { a: 'm', b: 1, c: C.red }) + t(410, 180, '누설 = 실격', { a: 'm', size: 13, b: 1, c: C.red });
+      s += gauge(256, 92, 50, 0.5, C.green) + t(256, 160, '그대로 ○', { a: 'm', b: 1, c: C.green }) + t(256, 180, '변화 없음', { a: 'm', size: 13, c: C.sub });
+      s += gauge(410, 92, 50, 0.3, C.red) + t(410, 160, '떨어짐 ✕', { a: 'm', b: 1, c: C.red }) + t(410, 180, '이상 보고', { a: 'm', size: 13, b: 1, c: C.red });
       s += line(333, 40, 333, 184, { c: C.grayM, w: 1.4, dash: '6 5' });
       s += box(20, 198, 440, 34, { fill: C.grayL, c: C.line, label: '답안지: 초기 값 · 5분 후 값 · 압력 단위', size: 14 });
       return F.svg(480, 244, s);
@@ -125,12 +125,12 @@ var FIGS = (function () {
       s += rect(300, 100, 30, 22, '#fff', { c: C.ink, w: 1.4 }) + rect(354, 166, 22, 20, '#fff', { c: C.ink, w: 1.4 });
       s += t(410, 110, '유니온 엘보 × 1', { a: 'm', b: 1, size: 14, c: C.orange }).replace('x="410"', 'x="418"');
       s += t(418, 130, '= 도면의 (A)', { a: 'm', size: 13, c: C.orange });
-      s += box(20, 198, 440, 32, { fill: C.redL, c: C.red, label: '재료 교환 없음 · 다른 재료를 쓰면 실격', size: 14, lc: C.red });
+      s += box(20, 198, 440, 32, { fill: C.redL, c: C.red, label: '재료 이상 시 감독위원이 교환 여부 판단', size: 14, lc: C.red });
       return F.svg(480, 242, s);
     } },
 
-  ferrule: { cards: ['a:튜브 피팅 — 1¼바퀴가 전부'],
-    cap: '튜브 피팅 단면 — 너트를 조이면 앞 페럴이 몸체 경사면에 밀려 들어가 튜브를 파고들어 밀봉하고, 뒤 페럴이 튜브를 붙잡는다',
+  ferrule: { cards: ['a:튜브 피팅 — 앞·뒤 페럴과 조임 예'],
+    cap: '튜브 피팅 단면 — 너트를 조이면 앞 페럴이 몸체 경사면에 밀려 들어가 튜브와 밀착해 밀봉하고, 뒤 페럴이 튜브를 붙잡는다',
     draw: function () {
       var s = '', A = 124;
       function half(sign) {
@@ -161,8 +161,8 @@ var FIGS = (function () {
       return F.svg(480, 226, s);
     } },
 
-  turn114: { cards: ['a:튜브 피팅 — 1¼바퀴가 전부'],
-    cap: '조임량 — 손으로 끝까지 조인 뒤 너트에 매직으로 선을 긋고, 거기서 1¼바퀴(한 바퀴 + 90°) 더 돌린다',
+  turn114: { cards: ['a:튜브 피팅 — 앞·뒤 페럴과 조임 예'],
+    cap: 'Swagelok 1/4″ 피팅 최초 조립 예시 · 손조임 뒤 1¼바퀴. 제품별 지침 확인.',
     draw: function () {
       var s = '';
       /* ① 손조임 + 선 */
@@ -280,7 +280,7 @@ var FIGS = (function () {
       });
       s += box(20, 168, 210, 34, { fill: C.blueL, c: C.blue, label: '공급 압력 0.4 ± 0.05 MPa', size: 14 });
       s += box(250, 168, 210, 34, { fill: C.grayL, c: C.line, label: '배관 · 배선은 따로 묶는다', size: 14 });
-      s += t(240, 224, '케이블 타이 끝 1 mm 이내 · 프로파일 위 이물질 감점', { a: 'm', size: 13, b: 1, c: C.red });
+      s += t(240, 224, '케이블 타이 끝 1 mm 이내 · 프로파일 위 이물질 제거', { a: 'm', size: 13, b: 1, c: C.red });
       return F.svg(480, 240, s);
     } },
 
@@ -289,7 +289,7 @@ var FIGS = (function () {
     draw: CIRCUIT52 },
 
   solenoid2: { cards: ['c:공기압 회로 읽기'],
-    cap: '양솔은 신호를 끊어도 그 자리를 유지하고, 편솔은 신호를 끊으면 스프링이 밸브를 되돌린다(비상정지 때 후진 유지가 저절로 된다)',
+    cap: '양솔은 신호를 끊어도 그 자리를 유지하고, 편솔은 신호를 끊으면 스프링이 밸브를 되돌린다(실린더 방향은 포트 연결로 확인)',
     draw: function () {
       var s = divider(240, 16, 214);
       function valve(x0, spring) {
@@ -307,12 +307,12 @@ var FIGS = (function () {
       s += callout(40, 82, 40, 128, '솔레노이드', { size: 13, a: 'm' });
       s += t(120, 162, '신호를 끊어도', { a: 'm', size: 14 }) + t(120, 184, '그 자리 유지', { a: 'm', size: 15, b: 1, c: C.blue });
       s += t(360, 162, '신호를 끊으면', { a: 'm', size: 14 }) + t(360, 184, '스프링이 되돌림', { a: 'm', size: 15, b: 1, c: C.orange });
-      s += t(360, 206, '→ 비상정지 때 후진 유지', { a: 'm', size: 13, c: C.sub });
+      s += t(360, 206, '실린더 방향은 배관 확인', { a: 'm', size: 13, c: C.sub });
       return F.svg(480, 222, s.replace(/<text[^>]*><\/text>/g, ''));
     } },
 
   cylstates: { cards: ['c:실린더 동작상태 용어'],
-    cap: '동작상태 다섯 가지 — 전진 중·전진완료·후진 중·후진완료, 그리고 움직이는 내내를 뜻하는 동작 중',
+    cap: '동작상태 다섯 가지 — 전진 중·전진완료·후진 중·후진완료, 그리고 왕복 구간 전체를 뜻하는 동작 중',
     draw: function () {
       var s = '', X = [110, 180, 270, 340, 430], y0 = 104, y1 = 40;
       s += t(96, y1, '전진', { a: 'e', size: 13, c: C.sub }) + t(96, y0, '후진', { a: 'e', size: 13, c: C.sub });
@@ -324,8 +324,8 @@ var FIGS = (function () {
       s += band(X[1], X[2], 124, '전진완료', C.green, C.greenL);
       s += band(X[2], X[3], 124, '후진 중', C.orange, C.orangeL);
       s += band(X[3], X[4], 124, '후진완료', C.green, C.greenL);
-      s += band(X[0], X[1], 162, '동작 중', C.purple, C.purpleL) + band(X[2], X[3], 162, '동작 중', C.purple, C.purpleL);
-      s += t(240, 214, '“전진 중”은 나가는 동안만 · “동작 중”은 나갈 때도 들어올 때도', { a: 'm', size: 13, b: 1 });
+      s += band(X[0], X[3], 162, '동작 중 · 중간 대기 포함', C.purple, C.purpleL);
+      s += t(240, 214, '“전진 중”은 나가는 동안만 · “동작 중”은 왕복 완료까지', { a: 'm', size: 13, b: 1 });
       return F.svg(480, 232, s);
     } },
 
@@ -356,7 +356,7 @@ var FIGS = (function () {
     } },
 
   estop: { cards: ['c:채점에서 놓치기 쉬운 것'],
-    cap: '비상정지를 풀었을 때 — 대부분의 세트는 모든 시스템 초기화, 11·12세트는 멈춘 뒤의 남은 동작을 이어서 한다(전혀 다른 프로그램)',
+    cap: '시험용 비상정지 조건 비교 · 11·12세트만 남은 동작을 이어서 한다. 실제 설비에 적용하지 않는다.',
     draw: function () {
       var s = '', X = [40, 110, 180, 250, 320];
       X.forEach(function (x, i) { s += F.circle(x + 20, 50, 18, { fill: i < 2 ? C.greenL : (i === 2 ? C.redL : C.grayL), c: i < 2 ? C.green : (i === 2 ? C.red : C.sub), w: 1.6, label: String(i + 1), size: 15 }); if (i < 4) s += arrow(x + 40, 50, x + 88, 50, { w: 1.6, head: 7, c: C.sub }); });
@@ -373,7 +373,7 @@ var FIGS = (function () {
     } },
 
   blink: { cards: ['c:채점에서 놓치기 쉬운 것'],
-    cap: '점멸 — 대부분 1초 ON / 1초 OFF. 타이머 두 개가 서로를 이어 받으며 되풀이한다',
+    cap: '점멸 예시 — 1세트 단속 시 녹색 1초 ON / 1초 OFF. 타이머 두 개가 서로를 이어 받으며 되풀이한다',
     draw: function () {
       var s = '', x0 = 60, u = 60, yH = 50, yL = 100, p = [[x0, yL]];
       for (var i = 0; i < 6; i++) { var x = x0 + i * u; p.push([x, i % 2 ? yL : yH]); p.push([x + u, i % 2 ? yL : yH]); }

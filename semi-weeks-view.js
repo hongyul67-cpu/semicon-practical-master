@@ -48,7 +48,7 @@
     const g = document.createElement('div'); g.className = 'wk-q'; g.id = 'practice-w' + w; groups[w] = g;
     const h = document.createElement('h3'); h.textContent = w + '주 확인 연습'; g.append(h);
     const go = document.createElement('p');
-    go.innerHTML = `<a href="${HB}w${pad(w)}.html">${w}주 유인물</a> · <a href="${HB}m${m}-plus.html">보충지 ${m}</a>`; g.append(go);
+    go.innerHTML = `<a target="_blank" rel="noopener" href="${HB}class-w${pad(w)}.html">${w}주 짝 응용 과제</a> · <a target="_blank" rel="noopener" href="${HB}w${pad(w)}.html">${w}주 유인물</a> · <a target="_blank" rel="noopener" href="${HB}m${m}-plus.html">보충지 ${m}</a>`; g.append(go);
     (W.practice[w] || []).forEach((p, i) => {
       const item = document.createElement('div');
       const q = document.createElement('p'); const qb = document.createElement('b'); qb.textContent = (i + 1) + '. ' + p.q; q.append(qb); item.append(q);
@@ -73,14 +73,14 @@
   if (nav) {
     const pr = document.createElement('a'); pr.href = '#practice'; pr.textContent = '주차 확인 연습'; nav.append(pr);
     const hw = document.createElement('p'); hw.className = 'wk-sheets';
-    hw.innerHTML = '<b>주차 유인물(A4)</b> ' + weeks.map(w => `<a href="${HB}w${pad(w)}.html">${w}주</a>`).join(' · ') + ` · <a href="${HB}m${m}-plus.html">보충지 ${m}</a>`;
+    hw.innerHTML = '<b>주차 유인물(A4)</b> ' + weeks.map(w => `<a href="${HB}w${pad(w)}.html">${w}주</a>`).join(' · ') + ` · <a target="_blank" rel="noopener" href="${HB}m${m}-plus.html">보충지 ${m}</a>`;
     nav.after(hw);
   }
 
   let shown = 0;
   function setWeek(w) {
     if (w === shown) return; shown = w;
-    strip.innerHTML = `<a href="${HB}w${pad(w)}.html">${w}주 유인물</a><a href="#practice-w${w}">${w}주 확인 연습</a><a href="${HB}m${m}-plus.html">보충지 ${m}</a><a href="${taskOf(w)}">파일 과제</a><a href="${overall}">필기·실기 전체 장 순서</a>`;
+    strip.innerHTML = `<a href="${HB}w${pad(w)}.html">${w}주 유인물</a><a href="#practice-w${w}">${w}주 확인 연습</a><a target="_blank" rel="noopener" href="${HB}m${m}-plus.html">보충지 ${m}</a><a href="${taskOf(w)}">파일 과제</a><a href="${overall}">필기·실기 전체 장 순서</a>`;
     const d = W.demo[w];
     demo.innerHTML = '';
     if (d) {
