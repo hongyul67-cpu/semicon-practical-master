@@ -350,9 +350,9 @@ function goHome(){
   </div>
 
   <div class="card">
-    <div class="pill">공개문제 그대로</div>
+    <div class="pill">큐넷 공개문제 기반 연습</div>
     <p style="margin:9px 0 4px">Q-Net에 공개된 <b class="hi">조립 도면 12종</b>과 <b class="hi">제어 과제 12세트</b>를 전부 담았습니다.
-    실제 시험은 이 중에서 나옵니다.</p>
+    2023년 12월 15일 공개 자료입니다. 응시 전 <a href="https://www.q-net.or.kr/cst006.do?artlSeq=5211845&amp;brdId=Q006&amp;code=1204&amp;gSite=Q&amp;id=cst00602" target="_blank" rel="noopener">큐넷 공개문제</a>에서 변경 여부를 확인하세요.</p>
     <div class="bar"><i style="width:${Math.round(done/2*100)}%"></i></div>
     <div class="muted">배우기 진행 ${done} / 2단원</div>
   </div>
@@ -499,7 +499,7 @@ function renderCtl(){
   const c=CTL[ctlI], id=String(c.n).padStart(2,'0');
   $('sc').innerHTML=`
   <h1 style="font-size:20px">⚙️ 제어 과제 <span>${c.n}세트</span></h1>
-  <div class="sub">공개문제 12세트 · 실제 시험은 이 중 하나가 나옵니다</div>
+  <div class="sub">공개문제 12세트 · 2023년 12월 15일 공개 기준</div>
   <div class="chips">${CTL.map((x,i)=>`<div class="chip ${i===ctlI?'on':''}" onclick="openCtl(${i})">${x.n}</div>`).join('')}</div>
   <p><a class="btn ghost" target="_blank" rel="noopener" href="control-sheet.html?set=${c.n}">${c.n}세트 관찰 학습지 열기</a></p>
 
